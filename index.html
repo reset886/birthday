@@ -1,0 +1,2241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0d0619">
+<title>妹妹 25 岁生日快乐</title>
+<style>
+    /* ================= 基础 ================= */
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; }
+    body {
+        display: flex; align-items: center; justify-content: center; overflow: hidden;
+        background: #07040e; color: #f1e9ff;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    }
+    button, input, textarea { font-family: inherit; }
+    .serif { font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif; }
+
+    .phone {
+        position: relative; width: 100%; max-width: 430px;
+        height: 100vh; height: 100dvh;
+        display: flex; flex-direction: column; overflow: hidden;
+        background:
+            radial-gradient(120% 70% at 50% -10%, rgba(120, 60, 200, 0.22), rgba(10, 4, 24, 0) 62%),
+            radial-gradient(90% 60% at 85% 105%, rgba(50, 18, 100, 0.35), rgba(4, 2, 12, 0) 70%),
+            linear-gradient(170deg, #0a0518 0%, #060310 45%, #020104 100%);
+    }
+    @media (min-width: 521px) {
+        .phone { height: min(920px, 96vh); border-radius: 34px; box-shadow: 0 30px 90px rgba(90, 40, 170, 0.45); }
+    }
+    .phone::before {
+        content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+        background: url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Vqf5b5jduoInGDxvtLScRg8fnmb') center / cover no-repeat, url('bg.jpg') center / cover no-repeat;
+        opacity: 0.3; mix-blend-mode: screen;
+    }
+    .phone::after {
+        content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+        background: radial-gradient(85% 55% at 50% 45%, rgba(7, 4, 14, 0.15), rgba(7, 4, 14, 0.72) 100%);
+    }
+    #sky { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
+
+    /* ================= 顶栏 ================= */
+    .topbar { position: relative; z-index: 4; display: flex; justify-content: space-between; align-items: center; padding: 14px 18px 4px; }
+    .brand { font-size: 10px; letter-spacing: 3px; color: #9d80c8; }
+    .acts { display: flex; gap: 8px; }
+    .icon-btn {
+        width: 34px; height: 34px; border-radius: 50%; cursor: pointer;
+        display: flex; justify-content: center; align-items: center; font-size: 15px;
+        background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16);
+        backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4); transition: transform 0.2s;
+    }
+    .icon-btn:active { transform: scale(0.94); }
+    .icon-btn.on { animation: beat 0.9s ease-in-out infinite; }
+    @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+    /* ================= 页面容器 ================= */
+    .pages { position: relative; z-index: 3; flex: 1; overflow-y: auto; overflow-x: hidden; padding: 2px 18px 24px; scrollbar-width: none; }
+    .pages::-webkit-scrollbar { display: none; }
+    .page { display: none; }
+    .page.active { display: block; animation: pageIn 0.4s ease both; }
+    @keyframes pageIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+    /* ================= 首页 Hero ================= */
+    .hero { text-align: center; padding: 6px 0 0; }
+    .kicker { font-size: 9.5px; letter-spacing: 5px; color: #a68bcb; }
+    .hero-script {
+        font-family: "Snell Roundhand", "Segoe Script", "Songti SC", Georgia, serif;
+        font-style: italic; font-size: 34px; line-height: 1.2; margin-top: 4px;
+        background: linear-gradient(100deg, #fff0d4 0%, #f3cf9a 35%, #ff9ecb 78%, #d8a7ff 100%);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+        filter: drop-shadow(0 4px 18px rgba(255, 160, 210, 0.3));
+    }
+    .hero-sub { font-size: 13px; color: #d9c9f2; letter-spacing: 3px; margin-top: 6px; }
+    .hero-sub b { color: #ffd9a8; font-weight: 600; }
+
+    /* ================= 星空蛋糕舞台（暗夜魔法仪式） ================= */
+    .cake-stage {
+        position: relative; height: 396px; margin-top: 2px;
+        display: flex; justify-content: center; align-items: flex-end; padding-bottom: 8px;
+        cursor: pointer;
+    }
+    .fx-back, .fx-front { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .fx-back { z-index: 1; }
+    .fx-front { z-index: 6; }
+
+    .aura {
+        position: absolute; left: 50%; bottom: 6px; width: 350px; height: 340px; transform: translateX(-50%);
+        border-radius: 50%; pointer-events: none; z-index: 1;
+        background: radial-gradient(circle at 50% 58%, rgba(110, 95, 255, 0.42) 0%, rgba(90, 45, 200, 0.24) 40%, rgba(40, 15, 110, 0) 70%);
+        filter: blur(9px); animation: auraPulse 4.6s ease-in-out infinite; transition: background 0.7s;
+    }
+    @keyframes auraPulse {
+        0%, 100% { opacity: 0.7; transform: translateX(-50%) scale(1); }
+        50% { opacity: 1; transform: translateX(-50%) scale(1.08); }
+    }
+    .cake-stage.lit .aura {
+        background: radial-gradient(circle at 50% 56%, rgba(255, 170, 120, 0.32) 0%, rgba(150, 95, 255, 0.34) 38%, rgba(50, 20, 130, 0) 70%);
+    }
+    .beam {
+        position: absolute; left: 50%; bottom: 28px; width: 62px; height: 260px;
+        transform-origin: 50% 100%; pointer-events: none; z-index: 1; opacity: 0.34;
+        background: linear-gradient(to top, rgba(150, 145, 255, 0.4), rgba(150, 145, 255, 0) 76%);
+        filter: blur(13px); animation: beamBreathe 5s ease-in-out infinite;
+    }
+    .beam.b1 { transform: translateX(-50%) rotate(-26deg); animation-delay: 0.7s; }
+    .beam.b2 { transform: translateX(-50%) rotate(0deg); }
+    .beam.b3 { transform: translateX(-50%) rotate(26deg); animation-delay: 1.3s; }
+    @keyframes beamBreathe { 0%, 100% { opacity: 0.24; } 50% { opacity: 0.48; } }
+
+    .floor-glow {
+        position: absolute; left: 50%; bottom: -6px; width: 320px; height: 110px; transform: translateX(-50%);
+        pointer-events: none; z-index: 1;
+        background: radial-gradient(ellipse at 50% 68%, rgba(130, 120, 255, 0.5), rgba(70, 40, 180, 0) 72%);
+        filter: blur(6px);
+    }
+
+    /* 魔法阵 */
+    .rune-wrap {
+        position: absolute; left: 50%; bottom: -64px; width: 360px; height: 360px;
+        transform: translateX(-50%); perspective: 820px; pointer-events: none; z-index: 2;
+    }
+    .rune { position: absolute; left: 50%; top: 50%; border-radius: 50%; }
+    .rune.a {
+        width: 310px; height: 310px; margin: -155px 0 0 -155px;
+        border: 1px dashed rgba(165, 165, 255, 0.4);
+        animation: runeSpin 30s linear infinite;
+    }
+    .rune.b {
+        width: 250px; height: 250px; margin: -125px 0 0 -125px;
+        border: 1px dashed rgba(215, 175, 255, 0.32);
+        animation: runeSpinRev 19s linear infinite;
+    }
+    .rune.c {
+        width: 330px; height: 330px; margin: -165px 0 0 -165px;
+        background: conic-gradient(from 0deg, rgba(150, 160, 255, 0) 0%, rgba(160, 175, 255, 0.55) 8%, rgba(150, 160, 255, 0) 24%, rgba(205, 150, 255, 0) 50%, rgba(200, 165, 255, 0.5) 64%, rgba(150, 160, 255, 0) 80%);
+        -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+        mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+        animation: runeSpin 16s linear infinite;
+    }
+    @keyframes runeSpin { from { transform: rotateX(79deg) rotate(0deg); } to { transform: rotateX(79deg) rotate(360deg); } }
+    @keyframes runeSpinRev { from { transform: rotateX(79deg) rotate(0deg); } to { transform: rotateX(79deg) rotate(-360deg); } }
+
+    /* 右侧全息投影条 */
+    .holo {
+        position: absolute; right: 8px; z-index: 3; border-radius: 2px;
+        border: 1px solid rgba(160, 190, 255, 0.45); pointer-events: none;
+        background: linear-gradient(180deg, rgba(135, 165, 255, 0.2), rgba(155, 120, 255, 0.04));
+        box-shadow: 0 0 16px rgba(120, 150, 255, 0.35), inset 0 0 12px rgba(170, 200, 255, 0.16);
+        animation: holoFloat 5s ease-in-out infinite;
+    }
+    .holo::after {
+        content: ''; position: absolute; inset: 0;
+        background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0 1px, transparent 1px 4px);
+        opacity: 0.55;
+    }
+    .holo.h4 { background: linear-gradient(180deg, rgba(180, 220, 255, 0.18), rgba(150, 120, 255, 0.03)); transform: rotate(-7deg); }
+    @keyframes holoFloat {
+        0%, 100% { opacity: 0.55; transform: translateY(0); }
+        50% { opacity: 0.95; transform: translateY(-6px); }
+    }
+
+    .hearts { position: absolute; left: 0; right: 0; bottom: 96px; height: 150px; pointer-events: none; overflow: hidden; z-index: 2; }
+    .heart { position: absolute; bottom: 0; color: #ff9ecb; animation: rise linear infinite; filter: drop-shadow(0 0 6px rgba(255, 140, 200, 0.6)); }
+    @keyframes rise {
+        0% { transform: translateY(0) scale(0.7); opacity: 0; }
+        18% { opacity: 0.85; }
+        100% { transform: translateY(-190px) scale(1.1); opacity: 0; }
+    }
+
+    .cake { position: relative; z-index: 4; display: flex; flex-direction: column; align-items: center; animation: float 7s ease-in-out infinite; }
+    .cake::before {
+        content: ''; position: absolute; left: 50%; top: -40px; width: 320px; height: 380px; transform: translateX(-50%);
+        border-radius: 50%; z-index: -1; pointer-events: none;
+        background: radial-gradient(ellipse at 50% 58%, rgba(120, 110, 255, 0.4), rgba(90, 40, 200, 0) 68%);
+        filter: blur(10px);
+    }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+
+    .top-light {
+        position: absolute; left: 50%; top: -74px; width: 260px; height: 160px; transform: translateX(-50%);
+        background: radial-gradient(ellipse at 50% 82%, rgba(255, 196, 130, 0.5), rgba(255, 130, 60, 0) 70%);
+        opacity: 0; transition: opacity 0.7s; pointer-events: none; z-index: 5; filter: blur(4px);
+    }
+    .cake.lit .top-light { opacity: 1; }
+    .cake.lit .tier .topface {
+        box-shadow: inset 0 2px 10px rgba(255, 230, 190, 0.5), inset 0 -9px 16px rgba(0, 0, 18, 0.85), 0 0 26px rgba(255, 175, 90, 0.35);
+    }
+
+    /* ---------- 蛋糕层 ---------- */
+    .tier { position: relative; }
+    .tier .body {
+        position: relative; height: var(--h); overflow: hidden; transition: box-shadow 0.7s;
+        border-radius: 16px 16px 50% 50% / 12px 12px 38px 38px;
+        border: 1px solid rgba(150, 150, 255, 0.32);
+        background:
+            radial-gradient(120% 90% at 18% 10%, rgba(105, 95, 255, 0.62) 0%, rgba(105, 95, 255, 0) 62%),
+            radial-gradient(110% 100% at 84% 26%, rgba(195, 90, 245, 0.5) 0%, rgba(195, 90, 245, 0) 64%),
+            radial-gradient(80% 92% at 50% 102%, rgba(30, 14, 80, 0.9) 0%, rgba(30, 14, 80, 0) 70%),
+            linear-gradient(180deg, #383593 0%, #22207c 26%, #2c1672 58%, #0a0a2c 100%);
+        box-shadow:
+            inset 0 1px 0 rgba(200, 205, 255, 0.45),
+            inset 0 20px 30px rgba(130, 140, 255, 0.26),
+            inset 0 -22px 34px rgba(2, 2, 22, 0.6),
+            0 0 26px rgba(90, 85, 255, 0.4),
+            0 18px 36px rgba(5, 2, 24, 0.7);
+    }
+    .cake.lit .tier .body {
+        box-shadow:
+            inset 0 1px 0 rgba(200, 205, 255, 0.5),
+            inset 0 22px 32px rgba(130, 135, 255, 0.2),
+            inset 0 -22px 34px rgba(2, 0, 14, 0.72),
+            0 0 34px rgba(255, 160, 90, 0.28),
+            0 18px 38px rgba(5, 2, 24, 0.7);
+    }
+    .tier .body::before {
+        content: ''; position: absolute; left: -25%; top: -25%; width: 150%; height: 160%;
+        background:
+            radial-gradient(42% 52% at 26% 32%, rgba(185, 170, 255, 0.62), rgba(185, 170, 255, 0) 72%),
+            radial-gradient(38% 46% at 74% 44%, rgba(230, 140, 255, 0.52), rgba(230, 140, 255, 0) 74%),
+            radial-gradient(34% 42% at 50% 76%, rgba(120, 220, 255, 0.3), rgba(120, 220, 255, 0) 72%),
+            radial-gradient(50% 60% at 12% 72%, rgba(70, 120, 255, 0.35), rgba(70, 120, 255, 0) 70%);
+        filter: blur(7px); animation: nebula 14s ease-in-out infinite alternate;
+    }
+    @keyframes nebula {
+        0% { transform: translate(-4%, 3%) scale(1); }
+        100% { transform: translate(6%, -5%) scale(1.12); }
+    }
+    .tier .body::after {
+        content: ''; position: absolute; top: -20%; bottom: -20%; left: -70%; width: 42%;
+        transform: skewX(-16deg);
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(235, 230, 255, 0.35) 50%, rgba(255, 255, 255, 0) 100%);
+        animation: sheen 6.5s ease-in-out infinite;
+    }
+    @keyframes sheen { 0% { left: -70%; } 55%, 100% { left: 130%; } }
+    .tier.t2 .body::after { animation-delay: 0.8s; }
+    .tier.t3 .body::after { animation-delay: 1.6s; }
+
+    /* 顶层星空圆镜 */
+    .tier .topface {
+        position: absolute; top: -13px; left: 0; width: 100%; height: 30px; border-radius: 50%; overflow: hidden;
+        background:
+            radial-gradient(ellipse at 50% 34%, rgba(120, 130, 255, 0.55) 0%, rgba(46, 38, 118, 0.9) 44%, rgba(12, 9, 34, 1) 84%);
+        border: 1px solid rgba(205, 205, 255, 0.42);
+        box-shadow: inset 0 2px 8px rgba(220, 225, 255, 0.4), inset 0 -9px 16px rgba(0, 0, 18, 0.85), 0 0 22px rgba(120, 110, 255, 0.5);
+    }
+    .tier .topface::before {
+        content: ''; position: absolute; inset: 0;
+        background-image:
+            radial-gradient(circle at 22% 30%, #ffffff 0 1px, transparent 2px),
+            radial-gradient(circle at 64% 22%, #ffffff 0 0.9px, transparent 2px),
+            radial-gradient(circle at 41% 62%, #ffd9f5 0 1px, transparent 2px),
+            radial-gradient(circle at 79% 56%, #ffffff 0 1.2px, transparent 2.2px),
+            radial-gradient(circle at 56% 78%, #cfe2ff 0 0.9px, transparent 2px),
+            radial-gradient(circle at 12% 66%, #ffffff 0 0.8px, transparent 1.8px);
+        opacity: 0.9; animation: mirrorTwinkle 4s ease-in-out infinite alternate;
+    }
+    @keyframes mirrorTwinkle { 0% { opacity: 0.55; } 100% { opacity: 1; } }
+    .tier .topface::after {
+        content: ''; position: absolute; left: 12%; top: 14%; width: 46%; height: 60%;
+        border-radius: 50%;
+        background: linear-gradient(120deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0) 65%);
+        filter: blur(2px);
+    }
+
+    /* 白色镂空蕾丝皇冠边 */
+    .tier .crown {
+        position: absolute; top: -13px; left: 0; width: 100%; height: 30px; border-radius: 50%;
+        box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.9), 0 0 9px rgba(255, 255, 255, 0.55), 0 0 20px rgba(185, 185, 255, 0.4);
+        filter: drop-shadow(0 1px 2px rgba(0, 0, 40, 0.5));
+        animation: rimPulse 3.4s ease-in-out infinite;
+    }
+    .tier.t2 .crown { animation-delay: 0.5s; }
+    .tier.t3 .crown { animation-delay: 1.1s; }
+    @keyframes rimPulse {
+        0%, 100% { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.85), 0 0 9px rgba(255, 255, 255, 0.5), 0 0 18px rgba(185, 185, 255, 0.32); }
+        50% { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 1), 0 0 15px rgba(255, 255, 255, 0.8), 0 0 32px rgba(195, 190, 255, 0.55); }
+    }
+    .tier .crown i {
+        position: absolute; display: block;
+        background: linear-gradient(180deg, #ffffff 0%, #fbfaff 58%, rgba(214, 216, 255, 0.78) 100%);
+        box-shadow: 0 0 5px rgba(255, 255, 255, 0.7);
+    }
+    .tier .crown i.peak { clip-path: polygon(0% 0%, 100% 0%, 50% 100%); border-radius: 0; }
+    .tier .crown i.bead { border-radius: 50%; }
+    .tier .lace {
+        position: absolute; left: 8%; right: 8%; top: 20px; height: 26px; border-radius: 8px; opacity: 0.33;
+        background-image:
+            repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.92) 0 0.9px, transparent 0.9px 7px),
+            repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.92) 0 0.9px, transparent 0.9px 7px);
+        filter: drop-shadow(0 0 6px rgba(200, 190, 255, 0.6));
+    }
+
+    /* 深蓝紫托盘 + 铭牌 */
+    .plate {
+        position: relative; width: 288px; height: 36px; margin-top: -12px; border-radius: 50%;
+        border: 1px solid rgba(165, 165, 255, 0.4);
+        background: radial-gradient(ellipse at 50% 26%, #4a3f9e 0%, #2a2068 44%, #120d38 100%);
+        box-shadow: 0 0 30px rgba(80, 80, 230, 0.5), inset 0 3px 10px rgba(170, 180, 255, 0.28), 0 16px 40px rgba(0, 0, 8, 0.8);
+    }
+    .plate .nameplate {
+        position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%);
+        width: 104px; height: 18px; border-radius: 3px;
+        background: linear-gradient(180deg, #ffffff, #eef0ff);
+        color: #17143c; font-size: 7.5px; font-weight: 700; letter-spacing: 1.8px;
+        display: flex; align-items: center; justify-content: center; white-space: nowrap;
+        box-shadow: 0 0 16px rgba(210, 220, 255, 0.9), 0 2px 8px rgba(0, 0, 10, 0.6);
+    }
+
+    /* ---------- 数字 25 + 火焰喷泉 ---------- */
+    .num-candle { position: relative; z-index: 7; display: flex; align-items: flex-end; gap: 6px; margin-bottom: -6px; }
+    .digits { display: flex; align-items: flex-end; gap: 1px; margin-bottom: 42px; position: relative; z-index: 2; }
+    .digits .d {
+        font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 58px; line-height: 1;
+        background: linear-gradient(180deg, #ffffff 0%, #ffffff 42%, #e4dcff 72%, #ffffff 100%);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+        -webkit-text-stroke: 1px rgba(255, 255, 255, 0.9);
+        text-shadow:
+            1px 1px 0 rgba(214, 208, 255, 0.6),
+            2px 2px 0 rgba(120, 105, 200, 0.45),
+            0 0 8px rgba(255, 255, 255, 0.95),
+            0 0 20px rgba(205, 195, 255, 0.9),
+            0 0 44px rgba(160, 130, 255, 0.85),
+            0 3px 0 rgba(120, 105, 205, 0.5),
+            0 6px 14px rgba(40, 20, 110, 0.75);
+        filter: drop-shadow(0 0 10px rgba(190, 175, 255, 0.6));
+    }
+    .flame.jet {
+        position: relative; width: 22px; height: 96px; margin-bottom: -2px;
+        background: radial-gradient(ellipse 58% 80% at 50% 86%, #ffffff 0%, #fff6d0 9%, #ffd761 26%, #ffa22e 48%, #ff6a10 70%, rgba(255, 80, 10, 0.12) 88%, rgba(255, 80, 10, 0) 100%);
+        border-radius: 50% 50% 42% 42% / 70% 70% 30% 30%;
+        filter: drop-shadow(0 0 14px rgba(255, 165, 60, 0.9)) drop-shadow(0 0 36px rgba(255, 100, 20, 0.55));
+        opacity: 0; transform: scale(0.15) rotate(var(--tilt, 0deg)); transform-origin: 50% 100%;
+        -webkit-mask-image: linear-gradient(to top, #000 0%, #000 74%, rgba(0, 0, 0, 0.55) 90%, transparent 100%);
+        mask-image: linear-gradient(to top, #000 0%, #000 74%, rgba(0, 0, 0, 0.55) 90%, transparent 100%);
+        transition: opacity 0.4s, transform 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+        animation: jetFlicker 0.72s ease-in-out infinite alternate;
+    }
+    .flame.jet.left { --tilt: -9deg; }
+    .flame.jet.right { --tilt: 9deg; }
+    .flame.jet::before {
+        content: ''; position: absolute; left: 50%; bottom: 7%; width: 6px; height: 46px; transform: translateX(-50%);
+        border-radius: 50%; background: linear-gradient(to top, rgba(255, 255, 255, 0.95), rgba(255, 235, 160, 0.25));
+        filter: blur(1.6px);
+    }
+    .flame.jet::after {
+        content: ''; position: absolute; left: 50%; top: -26px; width: 64px; height: 96px; transform: translateX(-50%);
+        border-radius: 50%;
+        background: radial-gradient(ellipse at 50% 92%, rgba(255, 180, 70, 0.42), rgba(255, 110, 20, 0) 72%);
+        filter: blur(7px);
+    }
+    @keyframes jetFlicker {
+        0% { filter: drop-shadow(0 0 12px rgba(255, 160, 55, 0.85)) drop-shadow(0 0 32px rgba(255, 95, 15, 0.5)) brightness(1); }
+        100% { filter: drop-shadow(0 0 18px rgba(255, 175, 70, 1)) drop-shadow(0 0 46px rgba(255, 105, 25, 0.65)) brightness(1.12); }
+    }
+    .cake.lit .flame { opacity: 1; transform: scale(1) rotate(var(--tilt, 0deg)); }
+    .cake.out .flame {
+        opacity: 0; transform: scale(0.15) rotate(var(--tilt, 0deg)) translateY(-12px);
+        transition: opacity 0.5s, transform 0.5s; animation: none;
+    }
+    .smoke {
+        position: absolute; top: 6px; width: 8px; height: 8px; border-radius: 50%;
+        background: rgba(205, 195, 220, 0.45); opacity: 0;
+    }
+    .smoke.s1 { left: 22px; }
+    .smoke.s2 { right: 22px; }
+    .cake.out .smoke { animation: smokeUp 2.2s ease-out forwards; }
+    @keyframes smokeUp {
+        0% { opacity: 0.55; transform: translateY(0) scale(0.6); }
+        100% { opacity: 0; transform: translateY(-80px) scale(1.9); }
+    }
+
+    /* 爱心泡泡 */
+    .bubbles { position: absolute; inset: 0; pointer-events: none; z-index: 8; }
+    .bh {
+        position: absolute; color: #ff8fdc; font-size: 14px; line-height: 1;
+        filter: drop-shadow(0 0 6px rgba(255, 120, 225, 0.95)) drop-shadow(0 0 16px rgba(180, 90, 255, 0.75));
+        animation: heartFloat 4.6s ease-in-out infinite alternate;
+    }
+    .bh.b1 { left: 8%; bottom: 8px; font-size: 11px; animation-delay: 0.4s; }
+    .bh.b2 { left: 24%; bottom: -8px; animation-delay: 1.2s; }
+    .bh.b3 { left: 42%; bottom: 14px; font-size: 10px; animation-delay: 0.8s; }
+    .bh.b4 { right: 40%; bottom: -4px; animation-delay: 1.6s; }
+    .bh.b5 { right: 22%; bottom: 10px; font-size: 12px; animation-delay: 0.2s; }
+    .bh.b6 { right: 7%; bottom: -6px; animation-delay: 1s; }
+    .bh.b7 { left: 50%; bottom: 42px; font-size: 9px; animation-delay: 2s; }
+    @keyframes heartFloat {
+        0% { transform: translateY(0) scale(0.88); opacity: 0.7; }
+        100% { transform: translateY(-16px) scale(1.15); opacity: 1; }
+    }
+
+    /* ================= 蛋糕按钮 ================= */
+    .cake-actions { display: flex; gap: 10px; margin: 2px 0 4px; }
+    .pill-btn {
+        flex: 1; height: 46px; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 23px; cursor: pointer;
+        background: linear-gradient(135deg, rgba(185, 120, 245, 0.9), rgba(240, 111, 168, 0.9));
+        color: #fff; font-size: 13px; letter-spacing: 2px; font-weight: 600;
+        box-shadow: 0 10px 24px rgba(170, 80, 210, 0.35); transition: transform 0.15s, opacity 0.2s;
+    }
+    .pill-btn:active { transform: scale(0.985); }
+    .pill-btn.done { background: rgba(255, 255, 255, 0.1); color: #cbb8e8; box-shadow: none; }
+    .ghost-btn {
+        flex: 0 0 92px; height: 46px; border-radius: 23px; cursor: pointer;
+        background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16);
+        color: #cbb8e8; font-size: 12px; letter-spacing: 1px;
+    }
+    .cake-tip { text-align: center; font-size: 10.5px; color: #9d80c8; margin: 8px 0 2px; letter-spacing: 1px; }
+
+    /* ================= 卡片 ================= */
+    .card {
+        background: rgba(255, 255, 255, 0.055); border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: 20px; padding: 16px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+    .note-card { margin-top: 14px; padding: 12px 16px; }
+    .note-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px dashed rgba(170, 140, 210, 0.2); font-size: 12.5px; }
+    .note-row:last-child { border-bottom: none; }
+    .note-k { color: #a68bcb; font-size: 11.5px; }
+    .note-v { color: #efe2ff; }
+
+    .quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+    .quick-item {
+        background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: 16px; padding: 14px 6px; text-align: center; cursor: pointer;
+        backdrop-filter: blur(10px); transition: transform 0.15s;
+    }
+    .quick-item:active { transform: scale(0.96); }
+    .quick-item .qi { display: block; font-size: 21px; margin-bottom: 7px; }
+    .quick-item .qt { font-size: 11px; color: #c6b2e4; }
+
+    /* ================= 段落标题 ================= */
+    .sec { display: flex; align-items: center; gap: 8px; margin: 22px 2px 12px; }
+    .sec b { font-size: 14.5px; color: #f1e9ff; letter-spacing: 1px; font-weight: 600; white-space: nowrap; }
+    .sec i { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(180, 140, 230, 0.35), rgba(180, 140, 230, 0)); }
+    .sec em { font-size: 9.5px; color: #8e6fb8; letter-spacing: 2px; font-style: normal; white-space: nowrap; }
+
+    /* ================= 祝福轮播 ================= */
+    .wish-card {
+        position: relative; min-height: 176px; border-radius: 22px; padding: 28px 22px 16px; cursor: pointer;
+        background: linear-gradient(150deg, rgba(120, 70, 190, 0.28), rgba(40, 18, 75, 0.4));
+        border: 1px solid rgba(200, 160, 255, 0.22);
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35), inset 0 0 30px rgba(160, 100, 240, 0.12);
+    }
+    .qmark { position: absolute; top: 4px; left: 16px; font-family: Georgia, serif; font-size: 44px; color: rgba(255, 200, 230, 0.5); line-height: 1; }
+    .wish-text {
+        font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+        font-size: 17px; line-height: 2; color: #f7edff; padding-top: 18px; min-height: 96px;
+        transition: opacity 0.2s;
+    }
+    .wish-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+    .wish-idx { font-size: 10.5px; letter-spacing: 2px; color: #a68bcb; }
+    .wish-hint { font-size: 10px; color: #8e6fb8; }
+
+    /* ================= 幸运签 ================= */
+    .fortune-card { text-align: center; padding: 18px 16px 16px; }
+    .tube { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
+    .tube-ico { font-size: 46px; line-height: 1; filter: drop-shadow(0 10px 18px rgba(160, 90, 240, 0.45)); transition: transform 0.2s; }
+    .tube.shake .tube-ico { animation: shake 0.6s ease-in-out; }
+    @keyframes shake {
+        0%, 100% { transform: rotate(0); }
+        20% { transform: rotate(-14deg); }
+        40% { transform: rotate(11deg); }
+        60% { transform: rotate(-8deg); }
+        80% { transform: rotate(6deg); }
+    }
+    .tube-txt { font-size: 10.5px; color: #a68bcb; letter-spacing: 1px; }
+    .fortune-result { display: none; width: 100%; margin-top: 14px; border-radius: 16px; padding: 16px 14px; border: 1px dashed rgba(220, 170, 255, 0.35); background: rgba(150, 90, 220, 0.12); }
+    .fortune-result.show { display: block; animation: pop 0.35s ease; }
+    .fr-lv { font-family: "Songti SC", "Noto Serif SC", serif; font-size: 19px; color: #ffc9e2; letter-spacing: 3px; }
+    .fr-t { font-size: 13px; color: #efe2ff; margin-top: 8px; line-height: 1.8; }
+    .fr-d { font-size: 11px; color: #b39bd4; margin-top: 6px; line-height: 1.7; }
+    .reroll { margin-top: 12px; border: 1px solid rgba(230, 180, 255, 0.4); background: rgba(255, 255, 255, 0.06); color: #e9d4ff; font-size: 11px; padding: 7px 18px; border-radius: 999px; cursor: pointer; }
+
+    /* ================= 三句话 ================= */
+    .three-card { padding: 18px 20px; }
+    .three-line { font-family: "Songti SC", "Noto Serif SC", serif; font-size: 14px; color: #ece0ff; line-height: 2.2; }
+    .three-line span { color: #d8a7ff; margin-right: 6px; }
+
+    /* ================= 时光相册 ================= */
+    .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .photo {
+        position: relative; aspect-ratio: 1 / 1.2; border-radius: 16px; overflow: hidden; cursor: pointer;
+        display: flex; flex-direction: column; justify-content: flex-end; padding: 9px;
+        background: linear-gradient(160deg, rgba(150, 90, 220, 0.35), rgba(60, 25, 110, 0.55));
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background-size: cover; background-position: center;
+    }
+    .p-ico { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -62%); font-size: 25px; opacity: 0.9; }
+    .photo.has-img .p-ico { display: none; }
+    .photo.has-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 55%, rgba(10, 4, 20, 0.55) 100%); }
+    .p-label {
+        position: relative; z-index: 1; font-size: 10px; color: #e3d2ff; text-align: center;
+        background: rgba(20, 10, 35, 0.55); border-radius: 9px; padding: 4px 5px; line-height: 1.4;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .photo-tip { font-size: 10.5px; color: #9d80c8; margin: 0 2px 10px; letter-spacing: 0.5px; }
+
+    /* ================= 时间轴 ================= */
+    .tl { position: relative; padding-left: 26px; margin-top: 4px; }
+    .tl::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 1px; background: linear-gradient(180deg, rgba(220, 170, 255, 0.55), rgba(220, 170, 255, 0)); }
+    .tl-item { position: relative; padding-bottom: 20px; }
+    .tl-item:last-child { padding-bottom: 2px; }
+    .tl-item::before { content: ''; position: absolute; left: -24px; top: 3px; width: 9px; height: 9px; border-radius: 50%; background: #2a1547; border: 1.5px solid #cfa0ff; box-shadow: 0 0 12px rgba(200, 140, 255, 0.6); }
+    .tl-t { font-size: 10.5px; color: #c9a6f0; letter-spacing: 1px; }
+    .tl-d { font-size: 12.5px; color: #e6d9fb; margin-top: 4px; line-height: 1.8; }
+
+    /* ================= 25 件小事 ================= */
+    .progress { height: 5px; border-radius: 3px; overflow: hidden; background: rgba(255, 255, 255, 0.12); margin: 10px 0 14px; }
+    .progress i { display: block; height: 100%; width: 0; border-radius: 3px; background: linear-gradient(90deg, #cfa0ff, #ff8fc2); transition: width 0.3s ease; box-shadow: 0 0 10px rgba(255, 140, 200, 0.5); }
+    .todo-count { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #a68bcb; margin: 0 2px; }
+    .todo-count b { color: #ffc0dd; font-size: 14px; }
+    .todo-item {
+        display: flex; align-items: center; gap: 12px; padding: 13px 14px; margin-bottom: 9px;
+        border-radius: 14px; background: rgba(255, 255, 255, 0.055); border: 1px solid rgba(255, 255, 255, 0.12);
+        cursor: pointer; transition: background 0.2s, transform 0.15s;
+    }
+    .todo-item:active { transform: scale(0.985); }
+    .todo-item.done { background: rgba(150, 90, 220, 0.22); border-color: rgba(210, 160, 255, 0.28); }
+    .ti-no { font-family: Georgia, serif; font-size: 10px; color: #a68bcb; letter-spacing: 1px; flex: 0 0 18px; }
+    .tick {
+        width: 20px; height: 20px; flex-shrink: 0; border-radius: 50%; border: 1.5px solid rgba(210, 160, 255, 0.55);
+        display: flex; justify-content: center; align-items: center; font-size: 11px; color: #fff; transition: 0.2s;
+    }
+    .todo-item.done .tick { background: linear-gradient(135deg, #b06cf0, #f06fa8); border-color: transparent; box-shadow: 0 0 12px rgba(220, 130, 240, 0.5); }
+    .ti-text { font-size: 12.5px; color: #e8dcfb; line-height: 1.5; }
+    .todo-item.done .ti-text { color: #a48cc0; text-decoration: line-through; }
+    .todo-note { font-size: 11px; color: #a68bcb; line-height: 1.8; text-align: center; margin: 14px 6px 2px; }
+
+    /* ================= 愿望 ================= */
+    .wish-input {
+        width: 100%; min-height: 94px; padding: 14px; border-radius: 16px; resize: none; outline: none;
+        border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.06);
+        font-size: 13px; color: #efe2ff; line-height: 1.8;
+    }
+    .wish-input::placeholder { color: #8f75b5; }
+    .mini-btn {
+        width: 100%; height: 42px; margin-top: 10px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 21px; cursor: pointer;
+        background: linear-gradient(135deg, rgba(176, 108, 240, 0.9), rgba(240, 111, 168, 0.9));
+        color: #fff; font-size: 12.5px; letter-spacing: 3px; font-weight: 600;
+        box-shadow: 0 8px 20px rgba(160, 70, 200, 0.3);
+    }
+    .mini-btn:active { transform: scale(0.99); }
+    .wish-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 13px 14px; margin-bottom: 9px; border-radius: 14px; background: rgba(255, 255, 255, 0.055); border: 1px solid rgba(255, 255, 255, 0.12); }
+    .wish-item .wi-text { flex: 1; font-size: 12.5px; color: #e8dcfb; line-height: 1.7; word-break: break-word; }
+    .wish-item .wi-time { display: block; font-size: 10px; color: #8f75b5; margin-top: 6px; }
+    .wish-del { border: none; background: transparent; color: #a68bcb; font-size: 15px; cursor: pointer; padding: 2px 4px; line-height: 1; }
+    .empty { text-align: center; padding: 22px 10px; font-size: 11.5px; color: #9d80c8; }
+    .save-hint { font-size: 10px; color: #9d80c8; text-align: right; margin-top: 8px; min-height: 15px; }
+
+
+    /* ================= 生日刮刮乐 ================= */
+    .lot-sub { font-size: 11px; color: #a98ccb; line-height: 1.6; margin: -2px 0 12px; }
+    .ticket {
+        position: relative; border-radius: 20px; padding: 13px 14px 11px; overflow: hidden;
+        background: linear-gradient(158deg, #3d2168 0%, #24123f 46%, #160a2c 100%);
+        border: 1px solid rgba(255, 214, 150, 0.45);
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45), inset 0 0 34px rgba(168, 110, 240, 0.16);
+    }
+    .ticket::before {
+        content: ''; position: absolute; inset: 0; pointer-events: none;
+        background: radial-gradient(120% 60% at 50% 0%, rgba(255, 210, 140, 0.14), transparent 70%);
+    }
+    .ticket.win { animation: tkGlow 2.4s ease-in-out infinite; }
+    @keyframes tkGlow {
+        0%, 100% { box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45), 0 0 0 rgba(255, 200, 110, 0); }
+        50% { box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 26px rgba(255, 196, 110, 0.42); }
+    }
+    .tk-top { display: flex; justify-content: space-between; align-items: center; font-size: 9.5px; letter-spacing: 1.1px; color: #e3c48d; }
+    .tk-brand { font-weight: 600; }
+    .tk-no { color: #b89bd8; letter-spacing: 0.6px; }
+    .tk-body {
+        position: relative; margin-top: 9px; height: 138px; border-radius: 13px; overflow: hidden;
+        background: radial-gradient(90% 120% at 50% 30%, #4a2a86 0%, #2a1250 52%, #170a30 100%);
+        border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.5);
+    }
+    .tk-under { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+    .tk-label { font-size: 9px; letter-spacing: 3px; color: #b79ad8; }
+    .tk-amt {
+        font-family: "Songti SC", Georgia, serif; font-size: 34px; font-weight: 700; line-height: 1.15;
+        background: linear-gradient(180deg, #fff8e2, #ffd88a 46%, #ffb04a);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+        filter: drop-shadow(0 0 14px rgba(255, 190, 90, 0.45));
+    }
+    .tk-amt.miss { font-size: 22px; letter-spacing: 3px; background: linear-gradient(180deg, #efe5ff, #b79ad8); -webkit-background-clip: text; background-clip: text; filter: none; }
+    .tk-amt.item { font-size: 21px; letter-spacing: 1.5px; background: linear-gradient(180deg, #fff3d8, #ffc7dd 60%, #d3a6ff); -webkit-background-clip: text; background-clip: text; padding: 0 10px; text-align: center; line-height: 1.35; }
+    .tk-sub { font-size: 10.5px; color: #a98ccb; padding: 0 12px; text-align: center; line-height: 1.5; }
+    .tk-foil { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; transition: opacity 0.5s ease; }
+    .tk-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 9px; font-size: 9.5px; color: #9c7fc0; letter-spacing: 0.4px; }
+    .tk-foot b { color: #e3c48d; font-weight: 600; }
+    .pill-btn.disabled { opacity: 0.45; }
+    .tk-stats { display: flex; gap: 8px; margin-top: 14px; }
+    .tk-stat { flex: 1; text-align: center; padding: 11px 4px 10px; border-radius: 14px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); }
+    .tk-stat b { display: block; font-size: 15px; color: #ffd9a0; font-family: Georgia, serif; margin-bottom: 3px; }
+    .tk-stat span { font-size: 9.5px; color: #9c7fc0; }
+    .prize-chips { display: block; }
+    .chip-group { margin-bottom: 11px; }
+    .chip-title { display: block; font-size: 9px; letter-spacing: 2px; color: #8f75b5; margin-bottom: 7px; }
+    .chip-line { display: flex; flex-wrap: wrap; gap: 7px; }
+    .pchip { padding: 6px 10px; border-radius: 9px; font-size: 11px; font-family: Georgia, serif; color: #ffd9a0; background: rgba(255, 210, 140, 0.09); border: 1px solid rgba(255, 210, 140, 0.28); }
+    .pchip.mid { color: #ffc7dd; background: rgba(255, 150, 200, 0.1); border-color: rgba(255, 150, 200, 0.3); }
+    .pchip.high { color: #fff3d4; background: linear-gradient(135deg, rgba(255, 196, 110, 0.28), rgba(240, 120, 170, 0.22)); border-color: rgba(255, 220, 160, 0.5); box-shadow: 0 0 14px rgba(255, 190, 110, 0.2); }
+    .pchip.item { color: #d9c2ff; background: rgba(180, 140, 255, 0.1); border-color: rgba(190, 150, 255, 0.32); font-family: inherit; font-size: 10.5px; }
+    .pchip.miss { color: #b79ad8; background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.14); }
+    .tk-his { padding: 6px 14px; }
+    .his-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px dashed rgba(255, 255, 255, 0.08); font-size: 11px; }
+    .his-row:last-child { border-bottom: none; }
+    .his-no { color: #8f75b5; letter-spacing: 0.5px; flex: 0 0 auto; }
+    .his-p { flex: 1; color: #9c7fc0; }
+    .his-row.won .his-p { color: #ffd9a0; font-weight: 600; font-family: Georgia, serif; }
+    .his-t { color: #7e659f; font-size: 10px; }
+    .tk-rules { padding: 16px 15px; }
+    .rule-row { display: flex; gap: 9px; align-items: flex-start; padding: 9px 0; border-bottom: 1px dashed rgba(255, 255, 255, 0.08); font-size: 11.5px; color: #c7b3e4; line-height: 1.65; }
+    .rule-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .rule-row:first-child { padding-top: 0; }
+    .rule-row i { color: #ffd9a0; font-style: normal; flex: 0 0 auto; }
+    .rule-row b { color: #ffd9a0; font-weight: 600; }
+
+
+    /* ================= 登录门 ================= */
+    .gate {
+        position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center;
+        padding: 26px 22px; overflow: hidden;
+        background:
+            radial-gradient(80% 55% at 12% 6%, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0) 60%),
+            radial-gradient(70% 50% at 92% 96%, rgba(246, 205, 214, 0.85), rgba(246, 205, 214, 0) 65%),
+            linear-gradient(168deg, #fdf4ec 0%, #fbe9e4 42%, #f5dbe4 100%);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .gate::before, .gate::after {
+        content: ''; position: absolute; border-radius: 50%; filter: blur(28px); pointer-events: none;
+    }
+    .gate::before { width: 220px; height: 220px; left: -60px; top: 8%; background: rgba(255, 236, 214, 0.75); }
+    .gate::after { width: 260px; height: 260px; right: -90px; bottom: 6%; background: rgba(240, 190, 205, 0.45); }
+    .gate.outed { opacity: 0; transform: scale(1.04); pointer-events: none; }
+    .gate-card {
+        position: relative; z-index: 1; width: 100%; max-width: 336px;
+        background: rgba(255, 255, 255, 0.78); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+        border-radius: 24px; padding: 26px 22px 18px;
+        box-shadow: 0 24px 56px rgba(150, 96, 106, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+    }
+    .gate-card.shake { animation: gateShake 0.42s ease; }
+    @keyframes gateShake {
+        0%, 100% { transform: translateX(0); }
+        20% { transform: translateX(-7px); } 40% { transform: translateX(6px); }
+        60% { transform: translateX(-4px); } 80% { transform: translateX(3px); }
+    }
+    .gate-heart { font-family: Georgia, serif; font-size: 19px; color: #a4676f; line-height: 1; margin-bottom: 14px; }
+    .gate-kicker { font-size: 8.5px; letter-spacing: 3.2px; color: #bd9f9c; margin-bottom: 12px; }
+    .gate-title {
+        font-family: "Songti SC", "Noto Serif SC", Georgia, serif; font-size: 25px; line-height: 1.62;
+        color: #5d4046; letter-spacing: 1.5px; margin-bottom: 10px;
+    }
+    .gate-sub { font-size: 11px; color: #9c8386; line-height: 1.75; margin-bottom: 20px; }
+    .gate-label { display: flex; justify-content: space-between; align-items: baseline; font-size: 11.5px; color: #7d6067; margin-bottom: 7px; }
+    .gate-label span { font-size: 9.5px; color: #bfa8a6; letter-spacing: 0.5px; }
+    .gate-input { position: relative; margin-bottom: 14px; }
+    .gate-input input {
+        width: 100%; height: 44px; padding: 0 12px; border-radius: 10px;
+        border: 1px solid #ecdad8; background: #fff; color: #5a4147;
+        font-size: 16px; letter-spacing: 0.6px; outline: none; transition: 0.2s;
+    }
+    .gate-input input::placeholder { color: #cbb7b6; letter-spacing: 0.4px; font-size: 13px; }
+    .gate-input input:focus { border-color: #c68e97; box-shadow: 0 0 0 3px rgba(198, 142, 151, 0.14); }
+    .gate-input.has-eye input { padding-right: 52px; }
+    .gate-eye {
+        position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+        border: none; background: transparent; color: #a98b8d; font-size: 11px; padding: 8px 10px; cursor: pointer;
+    }
+    .gate-err { min-height: 16px; font-size: 10.5px; color: #b5566a; margin: -2px 0 4px; letter-spacing: 0.3px; }
+    .gate-btn {
+        width: 100%; height: 46px; border: none; border-radius: 24px; cursor: pointer;
+        background: linear-gradient(135deg, #9b6069, #7a4852);
+        color: #fff; font-size: 12.5px; letter-spacing: 2.5px;
+        display: flex; align-items: center; justify-content: center; gap: 10px;
+        box-shadow: 0 12px 26px rgba(140, 70, 82, 0.26); transition: transform 0.15s, box-shadow 0.2s;
+    }
+    .gate-btn:active { transform: scale(0.98); box-shadow: 0 8px 18px rgba(140, 70, 82, 0.24); }
+    .gate-btn .arr { font-size: 14px; letter-spacing: 0; opacity: 0.9; }
+    .gate-foot { text-align: center; font-size: 9.5px; color: #b39c9c; letter-spacing: 0.4px; margin-top: 14px; }
+
+    /* ================= 底部导航 ================= */
+    .tabbar {
+        position: relative; z-index: 4; display: flex; flex-shrink: 0; padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+        background: rgba(12, 6, 24, 0.86); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+        border-top: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 -8px 26px rgba(0, 0, 0, 0.4);
+    }
+    .tab { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 0; font-size: 9.5px; color: #8f75b5; cursor: pointer; transition: color 0.2s; }
+    .tab .ico { font-size: 17px; line-height: 1; transition: transform 0.2s; }
+    .tab.active { color: #ffc0dd; font-weight: 600; text-shadow: 0 0 12px rgba(255, 140, 200, 0.4); }
+    .tab.active .ico { transform: translateY(-2px) scale(1.08); }
+
+    /* ================= 弹层 / 提示 ================= */
+    .modal {
+        position: absolute; inset: 0; z-index: 9; display: none; align-items: center; justify-content: center; padding: 22px;
+        background: rgba(6, 2, 14, 0.7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    }
+    .modal.show { display: flex; }
+    .letter {
+        width: 100%; max-height: 88%; overflow-y: auto; border-radius: 22px; padding: 26px 22px 22px;
+        background: linear-gradient(165deg, rgba(48, 26, 84, 0.96), rgba(24, 12, 44, 0.98));
+        border: 1px solid rgba(235, 200, 160, 0.35);
+        box-shadow: 0 26px 60px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(160, 100, 240, 0.18);
+        animation: pop 0.35s ease;
+    }
+    .letter .seal { text-align: center; font-size: 26px; margin-bottom: 10px; }
+    .letter .to { text-align: center; font-size: 11px; letter-spacing: 3px; color: #c9a6f0; margin-bottom: 14px; }
+    .letter p {
+        font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+        font-size: 13.5px; line-height: 2.1; color: #f0e6ff; margin-bottom: 10px; text-align: justify;
+    }
+    .letter .sign { text-align: right; font-size: 12px; color: #cbb8e8; margin-top: 16px; }
+    @keyframes pop { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+    .letter .pill-btn { width: 100%; flex: 0 0 auto; margin-top: 18px; }
+    .toast {
+        position: absolute; left: 50%; bottom: 92px; z-index: 10; transform: translate(-50%, 10px);
+        background: rgba(28, 12, 48, 0.92); border: 1px solid rgba(200, 150, 255, 0.25);
+        color: #f0e6ff; font-size: 11.5px; padding: 9px 16px; border-radius: 20px;
+        opacity: 0; transition: 0.25s; pointer-events: none; white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    #fx { position: absolute; inset: 0; z-index: 6; width: 100%; height: 100%; pointer-events: none; }
+</style>
+</head>
+<body>
+
+<div class="phone" id="phone">
+
+    <div class="gate" id="gate">
+        <div class="gate-card" id="gateCard">
+            <div class="gate-heart">♡</div>
+            <div class="gate-kicker">A LITTLE SURPRISE FOR YOU</div>
+            <div class="gate-title">这份惊喜，<br>等你亲手打开。</div>
+            <div class="gate-sub">用你的名字和生日，领取属于你的生日祝福。</div>
+
+            <div class="gate-label">账号 <span>你的名字</span></div>
+            <div class="gate-input"><input id="gUser" type="text" autocomplete="off" spellcheck="false" placeholder="请输入名字拼音"></div>
+
+            <div class="gate-label">密码 <span>你的生日</span></div>
+            <div class="gate-input has-eye">
+                <input id="gPass" type="password" autocomplete="off" spellcheck="false" placeholder="8 位数字">
+                <button class="gate-eye" id="gEye" type="button" onclick="toggleEye()">显示</button>
+            </div>
+
+            <div class="gate-err" id="gErr"></div>
+            <button class="gate-btn" onclick="doLogin()">打开只属于我的惊喜 <span class="arr">→</span></button>
+            <div class="gate-foot">只有被邀请的人，才能打开这份礼物 ✦</div>
+        </div>
+    </div>
+
+    <canvas id="sky"></canvas>
+
+    <header class="topbar">
+        <span class="brand">FOR MY SISTER · 25</span>
+        <div class="acts">
+            <div class="icon-btn" id="musicBtn" onclick="toggleMusic()" title="生日歌">🎵</div>
+            <div class="icon-btn" onclick="openGift()" title="惊喜">🎁</div>
+        </div>
+    </header>
+
+    <main class="pages" id="pages">
+
+        <!-- ================= 页 1：星空蛋糕 ================= -->
+        <section class="page active" id="p-home">
+            <div class="hero">
+                <div class="kicker">HAPPY BIRTHDAY</div>
+                <div class="hero-script">Happy Birthday</div>
+                <div class="hero-sub">祝妹妹 <b>25</b> 岁生日快乐</div>
+            </div>
+
+            <div class="cake-stage" id="cakeStage" onclick="cakeTap()">
+                <canvas class="fx-back" id="fxBack"></canvas>
+                <div class="aura"></div>
+                <div class="floor-glow"></div>
+                <div class="beam b1"></div>
+                <div class="beam b2"></div>
+                <div class="beam b3"></div>
+
+                <div class="rune-wrap">
+                    <div class="rune a"></div>
+                    <div class="rune b"></div>
+                    <div class="rune c"></div>
+                </div>
+
+                <div class="holo" style="top: 92px; right: 12px; width: 62px; height: 12px; animation-delay: 0.4s;"></div>
+                <div class="holo" style="top: 122px; right: 34px; width: 44px; height: 9px; animation-delay: 1.1s;"></div>
+                <div class="holo" style="top: 150px; right: 8px; width: 70px; height: 14px; animation-delay: 1.8s;"></div>
+                <div class="holo h4" style="top: 214px; right: 26px; width: 46px; height: 10px; animation-delay: 0.8s;"></div>
+
+                <div class="hearts" id="hearts"></div>
+
+                <div class="cake" id="cake">
+                    <div class="top-light"></div>
+                    <div class="num-candle">
+                        <span class="flame jet left" id="flame0"></span>
+                        <div class="digits"><span class="d">2</span><span class="d">5</span></div>
+                        <span class="flame jet right" id="flame1"></span>
+                        <span class="smoke s1"></span>
+                        <span class="smoke s2"></span>
+                        <div class="bubbles">
+                            <span class="bh b1">♥</span>
+                            <span class="bh b2">♥</span>
+                            <span class="bh b3">♥</span>
+                            <span class="bh b4">♥</span>
+                            <span class="bh b5">♥</span>
+                            <span class="bh b6">♥</span>
+                            <span class="bh b7">♥</span>
+                        </div>
+                    </div>
+
+                    <div class="tier t1" style="--w: 152px; --h: 80px; width: 152px;">
+                        <div class="body"></div>
+                        <div class="topface"></div>
+                        <div class="crown"></div>
+                        <div class="lace"></div>
+                    </div>
+                    <div class="tier t2" style="--w: 196px; --h: 84px; width: 196px; margin-top: -18px;">
+                        <div class="body"></div>
+                        <div class="topface"></div>
+                        <div class="crown"></div>
+                        <div class="lace"></div>
+                    </div>
+                    <div class="tier t3" style="--w: 240px; --h: 88px; width: 240px; margin-top: -18px;">
+                        <div class="body"></div>
+                        <div class="topface"></div>
+                        <div class="crown"></div>
+                        <div class="lace"></div>
+                    </div>
+                    <div class="plate">
+                        <span class="nameplate">HAPPY BIRTHDAY</span>
+                    </div>
+                </div>
+
+                <canvas class="fx-front" id="fxFront"></canvas>
+            </div>
+
+            <div class="cake-actions">
+                <button class="pill-btn" id="cakeBtn" onclick="event.stopPropagation(); cakeTap()">点 亮 蜡 烛</button>
+                <button class="ghost-btn" onclick="event.stopPropagation(); openLetter()">读信</button>
+            </div>
+            <div class="cake-tip" id="cakeTip">轻轻点一下蛋糕，蜡烛会一根根亮起</div>
+
+            <div class="card note-card">
+                <div class="note-row"><span class="note-k">今日幸运色</span><span class="note-v">星夜紫 · 香槟金</span></div>
+                <div class="note-row"><span class="note-k">今日幸运数字</span><span class="note-v">25</span></div>
+                <div class="note-row"><span class="note-k">今日宜</span><span class="note-v">许愿、被爱、拍好看的照片</span></div>
+                <div class="note-row"><span class="note-k">今日忌</span><span class="note-v">熬夜、内耗、和谁比较</span></div>
+            </div>
+
+            <div class="quick">
+                <div class="quick-item" onclick="goTab('bless')"><span class="qi">💌</span><span class="qt">拆一句祝福</span></div>
+                <div class="quick-item" onclick="goTab('bless')"><span class="qi">🎋</span><span class="qt">抽幸运签</span></div>
+                <div class="quick-item" onclick="goTab('wish')"><span class="qi">✍️</span><span class="qt">写个愿望</span></div>
+                <div class="quick-item" onclick="goTab('lottery')"><span class="qi">🎫</span><span class="qt">刮张彩票</span></div>
+            </div>
+
+            <div class="sec"><b>给 25 岁的你</b><i></i><em>TO YOU</em></div>
+            <div class="card three-card">
+                <div class="three-line">
+                    25 岁，是星空刚好为你亮起的年纪。<br>
+                    不必急着成为谁，<br>
+                    先把日子过成自己喜欢的样子。
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 页 2：祝福 ================= -->
+        <section class="page" id="p-bless">
+            <div class="sec" style="margin-top: 12px;"><b>送你的话</b><i></i><em>FOR YOU</em></div>
+
+            <div class="wish-card" onclick="nextWish()">
+                <span class="qmark">“</span>
+                <p class="wish-text" id="wishText"></p>
+                <div class="wish-foot">
+                    <span class="wish-idx" id="wishIdx">01 / 08</span>
+                    <span class="wish-hint">轻点换一句</span>
+                </div>
+            </div>
+
+            <div class="sec"><b>关于 25 岁的三句话</b><i></i><em>THREE LINES</em></div>
+            <div class="card three-card">
+                <div class="three-line">
+                    <span>一</span>你可以慢一点，花期不会催你。<br>
+                    <span>二</span>你可以不完美，喜欢你的人从不需要你完美。<br>
+                    <span>三</span>但你一定要，先喜欢你自己。
+                </div>
+            </div>
+
+            <div class="sec"><b>今日幸运签</b><i></i><em>FORTUNE</em></div>
+            <div class="card fortune-card">
+                <div class="tube" id="tube" onclick="drawFortune()">
+                    <span class="tube-ico">🎋</span>
+                    <span class="tube-txt">摇一摇，抽一支</span>
+                </div>
+                <div class="fortune-result" id="fortuneResult"></div>
+            </div>
+        </section>
+
+        <!-- ================= 页 3：时光 ================= -->
+        <section class="page" id="p-time">
+            <div class="sec" style="margin-top: 12px;"><b>时光相册</b><i></i><em>MEMORIES</em></div>
+            <div class="photo-tip">点击每一格，放入自己的照片（只存在本机）</div>
+            <div class="photo-grid" id="photoGrid"></div>
+            <input type="file" id="photoInput" accept="image/*" style="display: none;">
+
+            <div class="sec"><b>她这一路</b><i></i><em>ALL THE WAY</em></div>
+            <div class="card" style="padding: 18px 16px 8px;">
+                <div class="tl">
+                    <div class="tl-item">
+                        <div class="tl-t">15 岁</div>
+                        <div class="tl-d">还在为一场考试紧张，觉得世界很小。</div>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-t">18 岁</div>
+                        <div class="tl-d">拖着行李箱出门，开始一个人长大。</div>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-t">22 岁</div>
+                        <div class="tl-d">学会了报喜不报忧，也开始自己扛事。</div>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-t">25 岁</div>
+                        <div class="tl-d">终于敢说：我想要的生活，我自己给。</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sec"><b>写给这一天</b><i></i><em>FOR TODAY</em></div>
+            <div class="card three-card">
+                <div class="three-line" style="font-size: 13px;">
+                    这一年你走了很远的路，<br>
+                    有些时刻没人看见，但你都熬过来了。<br>
+                    今天不用努力，只要快乐。
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 页 4：25 件小事 ================= -->
+        <section class="page" id="p-todo">
+            <div class="sec" style="margin-top: 12px;"><b>25 件小事</b><i></i><em>25 THINGS</em></div>
+            <div class="todo-count"><span>这一年，自己想做的事</span><span>已完成 <b id="todoDone">0</b> / 25</span></div>
+            <div class="progress"><i id="todoBar"></i></div>
+            <div id="todoList"></div>
+            <div class="todo-note">不用全部做到，做到一件，就已经很了不起。</div>
+        </section>
+
+        <!-- ================= 页 5：愿望 ================= -->
+        <section class="page" id="p-wish">
+            <div class="sec" style="margin-top: 12px;"><b>愿望瓶</b><i></i><em>WISH BOTTLE</em></div>
+            <div class="card">
+                <textarea class="wish-input" id="wishInput" placeholder="写下你的 25 岁愿望，比如：明年去看一次海…"></textarea>
+                <button class="mini-btn" onclick="addWish()">放 进 愿 望 瓶</button>
+            </div>
+            <div id="wishList" style="margin-top: 12px;"></div>
+
+            <div class="sec"><b>写给一年后的自己</b><i></i><em>LETTER</em></div>
+            <div class="card">
+                <textarea class="wish-input" id="letterInput" placeholder="一年后的你，会是什么样子？想对她说些什么…"></textarea>
+                <button class="mini-btn" onclick="saveLetter()">封 存 这 封 信</button>
+                <div class="save-hint" id="letterHint"></div>
+            </div>
+        </section>
+
+        <!-- ================= 页 6：生日刮刮乐 ================= -->
+        <section class="page" id="p-lottery">
+            <div class="sec" style="margin-top: 12px;"><b>生日刮刮乐</b><i></i><em>LUCKY TICKET</em></div>
+            <div class="lot-sub">每张都藏着一点运气，刮开看看今天被偏爱了多少。</div>
+
+            <div class="ticket" id="ticket">
+                <div class="tk-top">
+                    <div class="tk-brand">✦ SISTER'S LUCKY TICKET</div>
+                    <div class="tk-no" id="tkNo">NO. 000001</div>
+                </div>
+                <div class="tk-body" id="tkBody">
+                    <div class="tk-under">
+                        <div class="tk-label" id="tkLabel">SCRATCH &amp; SMILE</div>
+                        <div class="tk-amt" id="tkAmt">¥6.88</div>
+                        <div class="tk-sub" id="tkSub">恭喜中奖</div>
+                    </div>
+                    <canvas class="tk-foil" id="tkFoil"></canvas>
+                </div>
+                <div class="tk-foot">
+                    <span id="tkTip">用手指刮开金色涂层</span>
+                    <span id="tkPct">0%</span>
+                </div>
+            </div>
+
+            <button class="pill-btn disabled" id="tkBtn" onclick="newTicket()">再 刮 一 张</button>
+
+            <div class="tk-stats">
+                <div class="tk-stat"><b id="stCount">0</b><span>已刮张数</span></div>
+                <div class="tk-stat"><b id="stTotal">¥0</b><span>累计现金</span></div>
+                <div class="tk-stat"><b id="stBest">0 次</b><span>中奖次数</span></div>
+            </div>
+
+            <div class="sec"><b>开奖记录</b><i></i><em>RESULTS</em></div>
+            <div class="card tk-his" id="tkHis"></div>
+
+            <div class="sec"><b>奖池一览</b><i></i><em>PRIZES</em></div>
+            <div class="prize-chips" id="prizeChips"></div>
+
+            <div class="sec"><b>兑奖说明</b><i></i><em>RULES</em></div>
+            <div class="card tk-rules">
+                <div class="rule-row"><i>①</i><div>奖池里有现金红包，也有零食、奶茶、电影票这类小礼物，刮到什么算什么。</div></div>
+                <div class="rule-row"><i>②</i><div>刮出来的奖品都可以找哥哥兑：<b>现金当场转</b>，实物和券当面给，<b>限今天有效</b>。</div></div>
+                <div class="rule-row"><i>③</i><div>抽到「感谢抽奖」也别灰心，运气这东西，明天还会来。</div></div>
+                <div class="rule-row"><i>④</i><div>刮刮乐只为图个开心，别太较真——今天你已经被偏爱了。</div></div>
+            </div>
+        </section>
+
+    </main>
+
+    <nav class="tabbar">
+        <div class="tab active" data-tab="home" onclick="goTab('home')"><span class="ico">🌌</span><span>生日</span></div>
+        <div class="tab" data-tab="bless" onclick="goTab('bless')"><span class="ico">💌</span><span>祝福</span></div>
+        <div class="tab" data-tab="time" onclick="goTab('time')"><span class="ico">📷</span><span>时光</span></div>
+        <div class="tab" data-tab="todo" onclick="goTab('todo')"><span class="ico">✨</span><span>25 件</span></div>
+        <div class="tab" data-tab="wish" onclick="goTab('wish')"><span class="ico">✍️</span><span>愿望</span></div>
+        <div class="tab" data-tab="lottery" onclick="goTab('lottery')"><span class="ico">🎫</span><span>彩票</span></div>
+    </nav>
+
+    <div class="modal" id="letterModal">
+        <div class="letter">
+            <div class="seal">💌</div>
+            <div class="to">TO MY DEAREST SISTER</div>
+            <p>亲爱的妹妹，25 岁生日快乐。</p>
+            <p>小时候总觉得你长不大，一转眼你已经 25 岁了。这些年你一个人扛过的那些事，我其实都记得。</p>
+            <p>愿你想做的事都能做成，想去的地方都能到达；愿你不必讨好谁，也不必为谁委屈自己。25 岁不是倒计时，是你人生最好的一段花期。</p>
+            <p>以后不管走到哪里，回头都能看见我。今天什么都不用想，只要开心。</p>
+            <div class="sign">—— 一直站在你这边的人</div>
+            <button class="pill-btn" style="margin-top: 18px;" onclick="closeLetter()">收 下 这 封 信</button>
+        </div>
+    </div>
+
+    <div class="modal" id="giftModal">
+        <div class="letter" style="text-align: center;">
+            <div class="seal">🎁</div>
+            <div class="to">A LITTLE SECRET</div>
+            <p style="text-align: center;">藏起来的一句祝福：<br>以后每一年的生日，都要比前一年更自由一点。</p>
+            <button class="pill-btn" onclick="closeGift()">收 下 祝 福</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <canvas id="fx"></canvas>
+</div>
+
+<script>
+    const $ = (s, r) => (r || document).querySelector(s);
+    const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
+    const pad = n => (n < 10 ? '0' + n : '' + n);
+
+    // 首次加载时清空历史测试数据（刮刮乐记录 + 写给一年后的信）
+    (function purgeOldTestData() {
+        try {
+            if (localStorage.getItem('bd25_purged_v1')) return;
+            localStorage.removeItem('bd25_ticket_v1');
+            localStorage.removeItem('b25_letter');
+            localStorage.setItem('bd25_purged_v1', '1');
+        } catch (e) { }
+    })();
+
+    // ================= 数据 =================
+    const WISHES = [
+        '愿 25 岁的你，眼里有光，心里有海，脚下有路。',
+        '愿你被爱，也自由；被理解，也不必勉强。',
+        '25 岁不是倒计时，是花期刚刚开始。',
+        '愿你所求皆如愿，所行皆坦途，所遇皆温柔。',
+        '愿你有钱、有闲、有热爱，还有底气说「不」。',
+        '不祝你永远年轻，祝你永远是你自己。',
+        '愿你熬过的夜，都变成照亮你的光。',
+        '生日快乐，我的妹妹。慢慢来，一切都来得及。'
+    ];
+
+    const FORTUNES = [
+        { lv: '大吉', t: '今天适合被偏爱，也适合偏爱自己。', d: '想吃什么就吃，想买花就买，别问值不值。' },
+        { lv: '上上签', t: '想做的事会顺利，想见的人会出现。', d: '你期待的那条消息，大概率今天会来。' },
+        { lv: '温柔签', t: '允许自己慢一点，花会等你。', d: '不必和谁比进度，你的节奏刚刚好。' },
+        { lv: '勇气签', t: '你比自己以为的更有力量。', d: '那件犹豫很久的事，可以试着开始了。' },
+        { lv: '惊喜签', t: '今天会有小小的好事发生。', d: '留意身边的小细节，好运藏在里面。' },
+        { lv: '浪漫签', t: '会收到一句让你心里一暖的话。', d: '也可能，是你自己说给自己听的。' },
+        { lv: '财运签', t: '钱包会比想象中鼓一点。', d: '适合把一笔小钱存进「梦想基金」。' },
+        { lv: '成长签', t: '正在变好的路上，别急。', d: '你已经不是去年的你了，这就是进步。' },
+        { lv: '自在签', t: '今天可以什么都不做，也很好。', d: '休息不是浪费，是给明天充电。' },
+        { lv: '星光签', t: '你会被看见，也会被记得。', d: '你的认真，总有人悄悄放在心上。' },
+        { lv: '甜签', t: '今天适合吃甜的，而且不长胖。', d: '生日特权，仅限今天有效。' },
+        { lv: '圆满签', t: '所念皆如愿，所愿皆有回响。', d: '把愿望说出口，它就开始了。' }
+    ];
+
+    const TODOS = [
+        '带家人去吃一次他们没吃过的餐厅',
+        '和好朋友来一场不做攻略的周末出游',
+        '一个人去看一场电影',
+        '回家给爸妈做一顿饭',
+        '和嫂子拍一组正经的合照',
+        '和朋友去看一次日出',
+        '陪妈妈逛一次街，给她挑件衣服',
+        '一个人的短途旅行，说走就走',
+        '和闺蜜约一次下午茶，聊到打烊',
+        '学会一道拿手菜，做给家里人吃',
+        '给自己买一束花，不为任何节日',
+        '带家人去拍一张全家福',
+        '和朋友去看一场演唱会或音乐节',
+        '一个人去美术馆或展览待一下午',
+        '陪长辈吃顿饭，听他们讲从前的事',
+        '和朋友组一次露营或野餐',
+        '读完一本一直想读的书',
+        '和朋友互相寄一张明信片',
+        '一个人去海边看一次日落',
+        '和朋友一起做一次志愿活动',
+        '和家里人翻老照片，聊小时候',
+        '和朋友拍一组搞怪的合照',
+        '学会拒绝一件不想做的事',
+        '存下第一笔「梦想基金」',
+        '给自己写一封信，年底再拆'
+    ];
+
+    const PHOTOS = [
+        { ico: '🤳', label: '自己的美照' },
+        { ico: '🎬', label: '旅行 Vlog' },
+        { ico: '🍜', label: '美食照片' },
+        { ico: '🌿', label: '生活的点滴' },
+        { ico: '🐾', label: '宠物照片' },
+        { ico: '🎂', label: '25 岁的今天' }
+    ];
+
+    // ================= 本地存储 =================
+    function load(key, def) {
+        try {
+            const v = localStorage.getItem(key);
+            return v ? JSON.parse(v) : def;
+        } catch (e) { return def; }
+    }
+    function save(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); return true; }
+        catch (e) { return false; }
+    }
+
+    let toastTimer = null;
+    function toast(msg) {
+        const el = $('#toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 1900);
+    }
+
+
+    // ================= 登录门 =================
+    var GATE_USER = 'luozhiwei', GATE_PASS = '20270103';
+
+    function toggleEye() {
+        const el = $('#gPass'), btn = $('#gEye');
+        const show = el.type === 'password';
+        el.type = show ? 'text' : 'password';
+        btn.textContent = show ? '隐藏' : '显示';
+    }
+
+    function gateFail(msg) {
+        const card = $('#gateCard');
+        $('#gErr').textContent = msg || '账号或密码不太对，再试一次？';
+        card.classList.remove('shake');
+        void card.offsetWidth;
+        card.classList.add('shake');
+        if (navigator.vibrate) { try { navigator.vibrate(60); } catch (e) { } }
+    }
+
+    function doLogin() {
+        const u = ($('#gUser').value || '').trim().toLowerCase();
+        const p = ($('#gPass').value || '').trim();
+        if (!u || !p) { gateFail('账号和密码都要填一下呢'); return; }
+        if (u !== GATE_USER) { gateFail('这个名字好像不太对，再想想？'); return; }
+        if (p !== GATE_PASS) { gateFail('密码不太对，是你的生日那 8 位数字'); return; }
+        openGate();
+    }
+
+    function openGate() {
+        try { sessionStorage.setItem('bd25_open', '1'); } catch (e) { }
+        const gate = $('#gate');
+        gate.classList.add('outed');
+        setTimeout(function () { gate.style.display = 'none'; }, 760);
+        setTimeout(function () {
+            toast('欢迎，惊喜在等你 ✦');
+            if (!FW) initFx();
+        }, 500);
+    }
+
+    (function gateBoot() {
+        try {
+            if (sessionStorage.getItem('bd25_open') === '1') { $('#gate').style.display = 'none'; }
+        } catch (e) { }
+        const pass = $('#gPass'), user = $('#gUser');
+        [user, pass].forEach(function (el) {
+            if (!el) return;
+            el.addEventListener('keydown', function (e) { if (e.key === 'Enter') doLogin(); });
+        });
+        if (!$('#gate').style.display && window.innerWidth >= 480) setTimeout(function () { user.focus(); }, 600);
+    })();
+
+    // ================= 页签 =================
+    function goTab(name) {
+        $$('.page').forEach(p => p.classList.remove('active'));
+        const page = $('#p-' + name);
+        if (page) page.classList.add('active');
+        $$('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+        $('#pages').scrollTop = 0;
+        if (name === 'home') setTimeout(function () { if (!FW) initFx(); }, 30);
+        if (name === 'lottery' && !tkReady) setTimeout(function () { ticketInit(); }, 40);
+    }
+
+    // ================= 星空 =================
+    const sky = $('#sky');
+    const sctx = sky.getContext('2d');
+    let SW = 0, SH = 0;
+    let stars = [], starLines = [];
+    let shoot = null;
+    let skyTime = 0;
+
+    function initSky() {
+        const p = $('#phone');
+        SW = p.clientWidth; SH = p.clientHeight;
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        sky.width = SW * dpr; sky.height = SH * dpr;
+        sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        stars = [];
+        const count = Math.round(SW * SH / 3400);
+        for (let i = 0; i < count; i++) {
+            stars.push({
+                x: Math.random() * SW,
+                y: Math.random() * SH * 0.92,
+                r: Math.random() * 1.2 + 0.35,
+                a: 0.25 + Math.random() * 0.65,
+                ph: Math.random() * 6.28,
+                sp: 0.4 + Math.random() * 1.6
+            });
+        }
+        starLines = [];
+        const bright = stars.filter(s => s.r > 1.05).slice(0, 16);
+        for (let i = 0; i < bright.length; i += 2) {
+            const a = bright[i], b = bright[i + 1];
+            if (!b) break;
+            const d = Math.hypot(a.x - b.x, a.y - b.y);
+            if (d < 150) starLines.push([a, b]);
+        }
+    }
+
+    function spawnShoot() {
+        shoot = {
+            x: SW * (0.15 + Math.random() * 0.6),
+            y: SH * (0.06 + Math.random() * 0.22),
+            vx: 5.5 + Math.random() * 2,
+            vy: 3.2 + Math.random() * 1.4,
+            life: 0
+        };
+        setTimeout(spawnShoot, 4500 + Math.random() * 5000);
+    }
+
+    function drawSky() {
+        skyTime += 0.016;
+        sctx.clearRect(0, 0, SW, SH);
+
+        for (let i = 0; i < stars.length; i++) {
+            const s = stars[i];
+            const alpha = s.a + Math.sin(skyTime * s.sp + s.ph) * 0.32;
+            sctx.globalAlpha = Math.max(0.06, Math.min(1, alpha));
+            sctx.fillStyle = i % 9 === 0 ? '#ffd9f0' : '#ffffff';
+            sctx.beginPath();
+            sctx.arc(s.x, s.y, s.r, 0, 6.283);
+            sctx.fill();
+        }
+
+        sctx.globalAlpha = 0.16;
+        sctx.strokeStyle = '#bda0ff';
+        sctx.lineWidth = 0.8;
+        starLines.forEach(l => {
+            sctx.beginPath();
+            sctx.moveTo(l[0].x, l[0].y);
+            sctx.lineTo(l[1].x, l[1].y);
+            sctx.stroke();
+            sctx.globalAlpha = 0.45;
+            sctx.beginPath();
+            sctx.arc(l[0].x, l[0].y, 1.6, 0, 6.283);
+            sctx.fillStyle = '#e8d4ff';
+            sctx.fill();
+            sctx.globalAlpha = 0.16;
+        });
+
+        if (shoot) {
+            shoot.life++;
+            shoot.x += shoot.vx;
+            shoot.y += shoot.vy;
+            const grad = sctx.createLinearGradient(shoot.x, shoot.y, shoot.x - 60, shoot.y - 36);
+            grad.addColorStop(0, 'rgba(255,255,255,0.9)');
+            grad.addColorStop(0.4, 'rgba(200,160,255,0.35)');
+            grad.addColorStop(1, 'rgba(200,160,255,0)');
+            sctx.globalAlpha = Math.max(0, 1 - shoot.life / 55);
+            sctx.strokeStyle = grad;
+            sctx.lineWidth = 1.6;
+            sctx.beginPath();
+            sctx.moveTo(shoot.x, shoot.y);
+            sctx.lineTo(shoot.x - 60, shoot.y - 36);
+            sctx.stroke();
+            sctx.globalAlpha = 1;
+            if (shoot.life > 55 || shoot.x > SW + 40 || shoot.y > SH + 40) shoot = null;
+        }
+
+        requestAnimationFrame(drawSky);
+    }
+
+    // ================= 舞台光效（星尘 / 流星 / 火焰星火） =================
+    const fxBack = $('#fxBack');
+    const fxFront = $('#fxFront');
+    const bctx = fxBack.getContext('2d');
+    const fctx = fxFront.getContext('2d');
+    let FW = 0, FH = 0, stageT = 0, dust = [], sparks = [], meteors = [], jetPts = [];
+
+    function buildCrowns() {
+        $$('.tier').forEach(function (tier) {
+            const crown = tier.querySelector('.crown');
+            if (!crown) return;
+            crown.innerHTML = '';
+            const w = tier.offsetWidth || 160;
+            const h = 30, cxp = w / 2, cyp = h / 2, rx = w / 2 - 3, ry = h / 2 - 3;
+            const n = Math.max(12, Math.round(w / 7.2));
+            for (let i = 0; i <= n; i++) {
+                const t = (i / n) * Math.PI;
+                const depth = Math.sin(t);
+                const sc = 0.62 + depth * 0.45;
+                const peak = i % 2 === 0;
+                const tw = (peak ? 5.6 : 6.6) * sc;
+                const jitter = 0.82 + ((i * 37) % 11) / 11 * 0.42;
+                const th = (peak ? 7.2 * sc + 3 : 4.8 * sc + 2.6) * jitter;
+                const x = cxp + Math.cos(Math.PI - t) * rx;
+                const y = cyp + Math.sin(t) * ry;
+                const el = document.createElement('i');
+                el.className = peak ? 'peak' : 'bead';
+                el.style.left = (x - tw / 2).toFixed(1) + 'px';
+                el.style.top = (y - 2).toFixed(1) + 'px';
+                el.style.width = tw.toFixed(1) + 'px';
+                el.style.height = th.toFixed(1) + 'px';
+                el.style.opacity = (0.55 + depth * 0.45).toFixed(2);
+                crown.appendChild(el);
+            }
+        });
+    }
+
+    function measureJets() {
+        jetPts = [];
+        const st = $('#cakeStage'), nc = $('.num-candle');
+        if (!st || !nc) return;
+        const sr = st.getBoundingClientRect(), nr = nc.getBoundingClientRect();
+        $$('.flame.jet').forEach(function (el) {
+            jetPts.push({
+                x: nr.left - sr.left + el.offsetLeft + el.offsetWidth / 2,
+                y: nr.top - sr.top + 8
+            });
+        });
+    }
+
+    function initFx() {
+        const st = $('#cakeStage');
+        if (!st) return;
+        const w = st.clientWidth, h = st.clientHeight;
+        if (!w || !h) return;
+        FW = w; FH = h;
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        [fxBack, fxFront].forEach(function (c) {
+            c.width = Math.round(FW * dpr);
+            c.height = Math.round(FH * dpr);
+        });
+        bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        dust = [];
+        for (let i = 0; i < 34; i++) {
+            dust.push({
+                x: Math.random() * FW,
+                y: FH * 0.25 + Math.random() * FH * 0.7,
+                r: Math.random() * 1.5 + 0.4,
+                v: 0.2 + Math.random() * 0.55,
+                a: 0.18 + Math.random() * 0.6,
+                warm: Math.random() > 0.55
+            });
+        }
+
+        meteors = [];
+        for (let i = 0; i < 3; i++) {
+            meteors.push(newMeteor(i));
+        }
+
+        measureJets();
+    }
+
+    function newMeteor(seed) {
+        return {
+            x: Math.random() * FW * 0.55,
+            y: -20 - Math.random() * FH * 0.3 - seed * 60,
+            vx: 0.7 + Math.random() * 0.7,
+            vy: 1.4 + Math.random() * 1.2,
+            len: 46 + Math.random() * 60,
+            life: 0,
+            max: 90 + Math.random() * 60
+        };
+    }
+
+    function drawStage() {
+        if (!FW) { requestAnimationFrame(drawStage); return; }
+        stageT += 0.016;
+        const cx = FW / 2, cy = FH - 118;
+
+        bctx.clearRect(0, 0, FW, FH);
+
+        const pulse = 0.55 + Math.sin(stageT * 0.8) * 0.1;
+        const rg = bctx.createRadialGradient(cx, cy + 46, 4, cx, cy + 46, 200);
+        rg.addColorStop(0, 'rgba(150, 145, 255, ' + (0.24 * pulse).toFixed(3) + ')');
+        rg.addColorStop(0.44, 'rgba(110, 70, 235, ' + (0.18 * pulse).toFixed(3) + ')');
+        rg.addColorStop(1, 'rgba(60, 25, 190, 0)');
+        bctx.fillStyle = rg;
+        bctx.beginPath();
+        bctx.ellipse(cx, cy + 56, 205, 120, 0, 0, 6.2832);
+        bctx.fill();
+
+        dust.forEach(function (d) {
+            d.y -= d.v;
+            if (d.y < 26) { d.y = FH - 6; d.x = Math.random() * FW; }
+            bctx.globalAlpha = d.a;
+            bctx.fillStyle = d.warm ? '#ffe6c0' : '#e8e1ff';
+            bctx.beginPath();
+            bctx.arc(d.x, d.y, d.r, 0, 6.2832);
+            bctx.fill();
+        });
+        bctx.globalAlpha = 1;
+
+        meteors.forEach(function (m, idx) {
+            m.x += m.vx; m.y += m.vy; m.life++;
+            const col = idx % 2 === 0 ? '255, 255, 255' : '255, 200, 240';
+            const g = bctx.createLinearGradient(m.x, m.y, m.x - m.vx * m.len * 0.55, m.y - m.vy * m.len * 0.55);
+            g.addColorStop(0, 'rgba(' + col + ', 0.85)');
+            g.addColorStop(0.35, 'rgba(' + col + ', 0.35)');
+            g.addColorStop(1, 'rgba(' + col + ', 0)');
+            bctx.strokeStyle = g;
+            bctx.lineWidth = 1.6;
+            bctx.globalAlpha = Math.max(0, 1 - m.life / m.max * 0.6);
+            bctx.beginPath();
+            bctx.moveTo(m.x, m.y);
+            bctx.lineTo(m.x - m.vx * m.len * 0.55, m.y - m.vy * m.len * 0.55);
+            bctx.stroke();
+            bctx.fillStyle = 'rgba(' + col + ', 0.95)';
+            bctx.beginPath();
+            bctx.arc(m.x, m.y, 1.8, 0, 6.2832);
+            bctx.fill();
+            bctx.globalAlpha = 1;
+            if (m.life > m.max || m.y > FH * 0.8) meteors[idx] = newMeteor(idx);
+        });
+
+        fctx.clearRect(0, 0, FW, FH);
+
+        const rx = 148, ry = 44;
+        for (let i = 0; i < 3; i++) {
+            const a = stageT * 0.45 + i * 2.0944;
+            const front = Math.sin(a) > 0;
+            const x = cx + Math.cos(a) * rx;
+            const y = cy + Math.sin(a) * ry;
+            const sc = front ? 1 : 0.7;
+            for (let k = 1; k <= 5; k++) {
+                const aa = a - k * 0.05;
+                const tx = cx + Math.cos(aa) * rx;
+                const ty = cy + Math.sin(aa) * ry;
+                fctx.globalAlpha = 0.4 * (1 - k / 6) * sc;
+                fctx.fillStyle = '#c9b6ff';
+                fctx.beginPath();
+                fctx.arc(tx, ty, 2.2 * (1 - k / 7), 0, 6.2832);
+                fctx.fill();
+            }
+            fctx.globalAlpha = 1;
+            const og = fctx.createRadialGradient(x, y, 0, x, y, 14 * sc);
+            og.addColorStop(0, 'rgba(255, 255, 255, 0.92)');
+            og.addColorStop(0.32, 'rgba(205, 185, 255, 0.8)');
+            og.addColorStop(1, 'rgba(150, 110, 255, 0)');
+            fctx.fillStyle = og;
+            fctx.beginPath();
+            fctx.arc(x, y, 14 * sc, 0, 6.2832);
+            fctx.fill();
+        }
+
+        if (lit && !blown && jetPts.length) {
+            jetPts.forEach(function (p) {
+                for (let k = 0; k < 2; k++) {
+                    sparks.push({
+                        x: p.x + (Math.random() - 0.5) * 10,
+                        y: p.y - 2 + Math.random() * 10,
+                        vx: (Math.random() - 0.5) * 2.6,
+                        vy: -3.1 - Math.random() * 3.1,
+                        r: 0.6 + Math.random() * 1.1,
+                        life: 0,
+                        max: 30 + Math.random() * 26,
+                        c: Math.random() > 0.55 ? '255, 214, 120' : (Math.random() > 0.4 ? '255, 160, 60' : '255, 248, 210')
+                    });
+                }
+            });
+            if (sparks.length > 240) sparks.splice(0, sparks.length - 240);
+        }
+
+        sparks = sparks.filter(function (p) { return p.life < p.max; });
+        sparks.forEach(function (p) {
+            p.life++;
+            p.x += p.vx; p.y += p.vy; p.vy += 0.19; p.vx *= 0.985;
+            const a = 1 - p.life / p.max;
+            fctx.globalAlpha = Math.max(0, a);
+            fctx.strokeStyle = 'rgba(' + p.c + ', 0.75)';
+            fctx.lineWidth = p.r;
+            fctx.beginPath();
+            fctx.moveTo(p.x - p.vx * 2.4, p.y - p.vy * 2.4);
+            fctx.lineTo(p.x, p.y);
+            fctx.stroke();
+            fctx.fillStyle = 'rgba(' + p.c + ', 1)';
+            fctx.beginPath();
+            fctx.arc(p.x, p.y, p.r, 0, 6.2832);
+            fctx.fill();
+            fctx.globalAlpha = Math.max(0, a * 0.22);
+            fctx.beginPath();
+            fctx.arc(p.x, p.y, p.r * 2.2, 0, 6.2832);
+            fctx.fill();
+        });
+        fctx.globalAlpha = 1;
+
+        requestAnimationFrame(drawStage);
+    }
+
+    // ================= 蛋糕互动 =================
+    let lit = false;
+    let blown = false;
+
+    function cakeTap() {
+        if (!lit) { lightCandles(); return; }
+        if (!blown) { blowCandles(); return; }
+        toast('蜡烛已经吹过啦，愿望正在路上 ✨');
+    }
+
+    function lightCandles() {
+        if (lit) return;
+        lit = true;
+        $('#cake').classList.add('lit');
+        $('#cakeStage').classList.add('lit');
+        [[0, 0], [1, 260]].forEach(function (item) {
+            const f = $('#flame' + item[0]);
+            if (f) f.style.transitionDelay = item[1] + 'ms';
+        });
+        $('#cakeBtn').textContent = '许 个 愿，吹 灭 蜡 烛';
+        $('#cakeTip').textContent = '闭上眼睛，许一个 25 岁的愿望';
+        const r = $('#cakeStage').getBoundingClientRect();
+        const pr = $('#phone').getBoundingClientRect();
+        burstByHearts(r.left - pr.left + r.width / 2, r.top - pr.top + 130, 14);
+    }
+
+    function blowCandles() {
+        if (!lit || blown) return;
+        blown = true;
+        $('#cake').classList.add('out');
+        $('#cakeStage').classList.remove('lit');
+        $('#cakeBtn').textContent = '愿 望 已 送 达 ✨';
+        $('#cakeBtn').classList.add('done');
+        $('#cakeTip').textContent = '生日快乐，愿望正在一颗一颗实现';
+        playSong();
+        const r = $('#cakeStage').getBoundingClientRect();
+        const pr = $('#phone').getBoundingClientRect();
+        burst(r.left - pr.left + r.width / 2, r.top - pr.top + 100, 60);
+        setTimeout(openLetter, 1100);
+    }
+
+    // ================= 祝福轮播 =================
+    let wi = 0, wishLock = false;
+    function renderWish() {
+        const el = $('#wishText');
+        el.style.opacity = 0;
+        wishLock = true;
+        setTimeout(function () {
+            el.textContent = WISHES[wi];
+            $('#wishIdx').textContent = pad(wi + 1) + ' / ' + pad(WISHES.length);
+            el.style.opacity = 1;
+            wishLock = false;
+        }, 180);
+    }
+    function nextWish() {
+        if (wishLock) return;
+        wi = (wi + 1) % WISHES.length;
+        renderWish();
+    }
+
+    // ================= 幸运签 =================
+    let drawing = false;
+    function drawFortune() {
+        if (drawing) return;
+        drawing = true;
+        const tube = $('#tube');
+        tube.classList.add('shake');
+        setTimeout(function () {
+            tube.classList.remove('shake');
+            const f = FORTUNES[Math.floor(Math.random() * FORTUNES.length)];
+            const box = $('#fortuneResult');
+            box.innerHTML = '<div class="fr-lv">' + f.lv + '</div><div class="fr-t">' + f.t + '</div><div class="fr-d">' + f.d + '</div><button class="reroll" onclick="drawFortune()">再抽一支</button>';
+            box.classList.remove('show');
+            void box.offsetWidth;
+            box.classList.add('show');
+            drawing = false;
+        }, 640);
+    }
+
+    // ================= 照片 =================
+    let photoData = load('b25_photos', []);
+    let photoIndex = 0;
+
+    function renderPhotos() {
+        const grid = $('#photoGrid');
+        grid.innerHTML = '';
+        PHOTOS.forEach(function (p, i) {
+            const d = document.createElement('div');
+            d.className = 'photo' + (photoData[i] ? ' has-img' : '');
+            d.innerHTML = '<span class="p-ico">' + p.ico + '</span><span class="p-label">' + p.label + '</span>';
+            if (photoData[i]) d.style.backgroundImage = 'url(' + photoData[i] + ')';
+            d.addEventListener('click', function () { photoIndex = i; $('#photoInput').click(); });
+            grid.appendChild(d);
+        });
+    }
+
+    function compressImage(file, cb) {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = function () {
+            const max = 820;
+            let w = img.width, h = img.height;
+            if (Math.max(w, h) > max) {
+                if (w >= h) { h = Math.round(h * max / w); w = max; }
+                else { w = Math.round(w * max / h); h = max; }
+            }
+            const c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            c.getContext('2d').drawImage(img, 0, 0, w, h);
+            URL.revokeObjectURL(url);
+            cb(c.toDataURL('image/jpeg', 0.72));
+        };
+        img.onerror = function () { URL.revokeObjectURL(url); toast('这张图读取失败，换一张试试'); };
+        img.src = url;
+    }
+
+    $('#photoInput').addEventListener('change', function (e) {
+        const file = e.target.files[0];
+        e.target.value = '';
+        if (!file) return;
+        compressImage(file, function (dataUrl) {
+            const backup = photoData[photoIndex];
+            photoData[photoIndex] = dataUrl;
+            if (save('b25_photos', photoData)) {
+                renderPhotos();
+                toast('照片已放好 ✓');
+            } else {
+                photoData[photoIndex] = backup;
+                toast('浏览器空间不够，换张小一点的照片');
+            }
+        });
+    });
+
+    // ================= 25 件小事 =================
+    let todoState = load('b25_todo', []);
+
+    function renderTodos() {
+        const list = $('#todoList');
+        list.innerHTML = '';
+        TODOS.forEach(function (t, i) {
+            const done = todoState.indexOf(i) > -1;
+            const el = document.createElement('div');
+            el.className = 'todo-item' + (done ? ' done' : '');
+            el.innerHTML = '<span class="ti-no">' + pad(i + 1) + '</span><span class="tick">' + (done ? '✓' : '') + '</span><span class="ti-text">' + t + '</span>';
+            el.addEventListener('click', function () { toggleTodo(i); });
+            list.appendChild(el);
+        });
+        $('#todoDone').textContent = todoState.length;
+        $('#todoBar').style.width = (todoState.length / TODOS.length * 100) + '%';
+    }
+
+    function toggleTodo(i) {
+        const idx = todoState.indexOf(i);
+        if (idx > -1) todoState.splice(idx, 1);
+        else todoState.push(i);
+        save('b25_todo', todoState);
+        renderTodos();
+        if (todoState.length === TODOS.length) toast('25 件全部完成，你太厉害了 🎉');
+    }
+
+    // ================= 愿望瓶 =================
+    let wishes = load('b25_wishes', []);
+
+    function escapeHTML(s) {
+        return s.replace(/[&<>"]/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+        });
+    }
+
+    function renderWishes() {
+        const box = $('#wishList');
+        if (!wishes.length) {
+            box.innerHTML = '<div class="empty">愿望瓶还是空的，写下第一个吧 🫙</div>';
+            return;
+        }
+        box.innerHTML = '';
+        wishes.forEach(function (w, i) {
+            const el = document.createElement('div');
+            el.className = 'wish-item';
+            el.innerHTML = '<div class="wi-text">' + escapeHTML(w.text) + '<span class="wi-time">' + w.time + '</span></div><button class="wish-del" onclick="delWish(' + i + ')">×</button>';
+            box.appendChild(el);
+        });
+    }
+
+    function addWish() {
+        const inp = $('#wishInput');
+        const v = inp.value.trim();
+        if (!v) { toast('先写下你的愿望吧'); return; }
+        const now = new Date();
+        wishes.unshift({
+            text: v,
+            time: pad(now.getMonth() + 1) + '-' + pad(now.getDate()) + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes())
+        });
+        if (!save('b25_wishes', wishes)) toast('保存失败，愿望太多啦');
+        inp.value = '';
+        renderWishes();
+        toast('愿望已放进瓶子 ✨');
+    }
+
+    function delWish(i) {
+        wishes.splice(i, 1);
+        save('b25_wishes', wishes);
+        renderWishes();
+    }
+
+    // ================= 信 =================
+    const LETTER_KEY = 'b25_letter';
+    const letterInput = $('#letterInput');
+
+    function saveLetter() {
+        const v = letterInput.value.trim();
+        if (!v) { toast('还没有写内容呢'); return; }
+        if (save(LETTER_KEY, { text: v, time: new Date().toLocaleDateString('zh-CN') })) {
+            $('#letterHint').textContent = '已封存 · 明年生日再打开 💌';
+            toast('这封信已经封好啦');
+        } else {
+            toast('保存失败，内容太长了一点');
+        }
+    }
+
+    function openLetter() { $('#letterModal').classList.add('show'); }
+    function closeLetter() { $('#letterModal').classList.remove('show'); }
+    function openGift() { $('#giftModal').classList.add('show'); }
+    function closeGift() { $('#giftModal').classList.remove('show'); }
+
+    // ================= 生日歌 =================
+    const NOTE = { G4: 392.00, A4: 440.00, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99 };
+    const MELODY = [
+        ['G4', 1], ['G4', 1], ['A4', 1], ['G4', 1], ['C5', 1], ['B4', 2],
+        ['G4', 1], ['G4', 1], ['A4', 1], ['G4', 1], ['D5', 1], ['C5', 2],
+        ['G4', 1], ['G4', 1], ['G5', 1], ['E5', 1], ['C5', 1], ['B4', 1], ['A4', 2],
+        ['F5', 1], ['F5', 1], ['E5', 1], ['C5', 1], ['D5', 1], ['C5', 2]
+    ];
+    let actx = null, playing = false, playTimer = null;
+
+    function updateMusicBtn() { $('#musicBtn').classList.toggle('on', playing); }
+
+    function playSong() {
+        try {
+            if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+            if (actx.state === 'suspended') actx.resume();
+            const unit = 0.38;
+            let t = actx.currentTime + 0.12;
+            MELODY.forEach(function (n) {
+                if (n[0]) {
+                    const o = actx.createOscillator();
+                    const g = actx.createGain();
+                    o.type = 'triangle';
+                    o.frequency.value = NOTE[n[0]];
+                    g.gain.setValueAtTime(0, t);
+                    g.gain.linearRampToValueAtTime(0.12, t + 0.03);
+                    g.gain.exponentialRampToValueAtTime(0.0008, t + unit * n[1] * 0.92);
+                    o.connect(g);
+                    g.connect(actx.destination);
+                    o.start(t);
+                    o.stop(t + unit * n[1] * 0.95);
+                }
+                t += unit * n[1];
+            });
+            playing = true;
+            updateMusicBtn();
+            clearTimeout(playTimer);
+            playTimer = setTimeout(function () { playing = false; updateMusicBtn(); }, (t - actx.currentTime) * 1000 + 600);
+        } catch (e) { toast('这个浏览器暂时播放不了音乐'); }
+    }
+
+    function toggleMusic() {
+        if (playing) {
+            try { if (actx) { actx.close(); actx = null; } } catch (e) {}
+            playing = false;
+            clearTimeout(playTimer);
+            updateMusicBtn();
+            toast('音乐已暂停');
+            return;
+        }
+        playSong();
+        toast('生日快乐歌 🎵');
+    }
+
+
+    // ================= 生日刮刮乐 =================
+    const LOT = {
+        low: [
+            { k: 'cash', v: 1, w: 2.1 }, { k: 'cash', v: 1.88, w: 2.1 }, { k: 'cash', v: 6.88, w: 2 },
+            { k: 'cash', v: 10, w: 1.6 }, { k: 'cash', v: 18.8, w: 1 }, { k: 'cash', v: 68.8, w: 0.4 },
+            { k: 'item', name: '薯片一包', w: 1.3 }, { k: 'item', name: '奶茶一杯', w: 1.1 },
+            { k: 'item', name: '冰淇淋两个', w: 1 }, { k: 'item', name: '便利店随便挑一盒', w: 0.7 },
+            { k: 'item', name: '咖啡第二杯半价券', w: 0.8 }, { k: 'item', name: '外卖满30减15券', w: 0.8 }
+        ],
+        mid: [
+            { k: 'cash', v: 100, w: 0.55 }, { k: 'cash', v: 188, w: 0.25 },
+            { k: 'item', name: '电影票一张', w: 0.12 }, { k: 'item', name: '外卖免单一次', w: 0.08 }
+        ],
+        high: [
+            { k: 'cash', v: 200, w: 0.5 }, { k: 'cash', v: 288, w: 0.28 }, { k: 'cash', v: 666, w: 0.05 },
+            { k: 'item', name: '生日大礼包', w: 0.1 }, { k: 'item', name: '想要的那件，我买', w: 0.07 }
+        ]
+    };
+    const LOT_KEY = 'bd25_ticket_v1';
+    let lotState = load(LOT_KEY, { n: 0, total: 0, best: 0, win: 0 });
+    if (!lotState || typeof lotState.n !== 'number') lotState = { n: 0, total: 0, best: 0, win: 0 };
+
+    let tkReady = false, tkNo_ = 0, tkPrize = null, tkDone = true, tkErasing = false, tkLast = null, tkCheckT = 0;
+
+    function lotPick(pool) {
+        const sum = pool.reduce(function (a, b) { return a + b.w; }, 0);
+        let r = Math.random() * sum;
+        for (let i = 0; i < pool.length; i++) {
+            if (r < pool[i].w) return pool[i];
+            r -= pool[i].w;
+        }
+        return pool[0];
+    }
+    function lotRoll(n) {
+        if (n % 30 === 0) return lotPick(LOT.high);
+        if (n % 15 === 0) return lotPick(LOT.mid);
+        if (n % 5 === 0) return lotPick(LOT.low);
+        return null;
+    }
+    function money(v) {
+        if (!v) return '¥0';
+        return v % 1 === 0 ? '¥' + v : '¥' + v.toFixed(2).replace(/0$/, '');
+    }
+    function prizeLabel(p) {
+        if (!p) return '感谢抽奖';
+        return p.k === 'cash' ? money(p.v) : p.name;
+    }
+    function tkWinText(p) {
+        if (!p) return '';
+        if (p.k === 'item') return '实物奖品，找哥哥兑现，限今天';
+        if (p.v >= 666) return '传说级运气！这张要裱起来';
+        if (p.v >= 200) return '大奖到手，今天的运气很能打';
+        if (p.v >= 100) return '惊喜奖，记得截图找哥哥兑';
+        return '恭喜中奖，小红包已经在路上';
+    }
+
+    function paintFoil() {
+        const c = $('#tkFoil');
+        if (!c) return;
+        const box = c.parentElement;
+        const w = box.clientWidth, h = box.clientHeight;
+        if (!w || !h) return;
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+        const g = c.getContext('2d');
+        g.setTransform(dpr, 0, 0, dpr, 0, 0);
+        g.globalCompositeOperation = 'source-over';
+        g.clearRect(0, 0, w, h);
+
+        const lg = g.createLinearGradient(0, 0, w, h);
+        lg.addColorStop(0, '#efcd8c'); lg.addColorStop(0.26, '#e6b966');
+        lg.addColorStop(0.5, '#fce7b3'); lg.addColorStop(0.74, '#dca653'); lg.addColorStop(1, '#f4d99f');
+        g.fillStyle = lg; g.fillRect(0, 0, w, h);
+
+        g.strokeStyle = 'rgba(255, 255, 255, 0.22)'; g.lineWidth = 1;
+        for (let i = -h; i < w; i += 10) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i + h, h); g.stroke(); }
+        g.strokeStyle = 'rgba(140, 92, 34, 0.13)';
+        for (let i = -h; i < w; i += 10) { g.beginPath(); g.moveTo(i + 5, 0); g.lineTo(i + 5 - h, h); g.stroke(); }
+
+        const vg = g.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, Math.max(w, h) * 0.78);
+        vg.addColorStop(0, 'rgba(255, 240, 200, 0.25)');
+        vg.addColorStop(0.65, 'rgba(120, 70, 20, 0.05)');
+        vg.addColorStop(1, 'rgba(90, 45, 10, 0.3)');
+        g.fillStyle = vg; g.fillRect(0, 0, w, h);
+
+        g.textAlign = 'center';
+        g.fillStyle = 'rgba(86, 52, 16, 0.78)';
+        g.font = '600 16px "PingFang SC", "Microsoft YaHei", sans-serif';
+        g.fillText('刮 开 这 里', w / 2, h / 2 - 4);
+        g.fillStyle = 'rgba(86, 52, 16, 0.55)';
+        g.font = '9.5px "PingFang SC", sans-serif';
+        g.fillText('SCRATCH TO REVEAL · 生日快乐', w / 2, h / 2 + 19);
+
+        g.fillStyle = 'rgba(255, 250, 225, 0.75)';
+        [[14, 16], [w - 16, h - 16], [w - 22, 18], [20, h - 20]].forEach(function (p) {
+            g.beginPath();
+            g.moveTo(p[0], p[1] - 4); g.lineTo(p[0] + 1.4, p[1] - 1.4); g.lineTo(p[0] + 4, p[1]);
+            g.lineTo(p[0] + 1.4, p[1] + 1.4); g.lineTo(p[0], p[1] + 4); g.lineTo(p[0] - 1.4, p[1] + 1.4);
+            g.lineTo(p[0] - 4, p[1]); g.lineTo(p[0] - 1.4, p[1] - 1.4);
+            g.closePath(); g.fill();
+        });
+
+        g.strokeStyle = 'rgba(255, 255, 255, 0.35)'; g.lineWidth = 1.2;
+        g.setLineDash([5, 4]);
+        g.strokeRect(7.5, 7.5, w - 15, h - 15);
+        g.setLineDash([]);
+
+        c.style.opacity = 1;
+    }
+
+    function renderHistory() {
+        const box = $('#tkHis');
+        if (!box) return;
+        const his = (lotState.his || []).slice(0, 8);
+        if (!his.length) {
+            box.innerHTML = '<div class="empty" style="padding: 16px 0;">还没开奖，刮第一张吧</div>';
+            return;
+        }
+        box.innerHTML = his.map(function (h) {
+            const label = h.l || (h.p ? money(h.p) : '感谢抽奖');
+            const won = !!(h.l ? h.l !== '感谢抽奖' : h.p);
+            return '<div class="his-row' + (won ? ' won' : '') + '">' +
+                '<span class="his-no">NO. ' + String(h.n).padStart(6, '0') + '</span>' +
+                '<span class="his-p">' + label + '</span>' +
+                '<span class="his-t">' + h.t + '</span></div>';
+        }).join('');
+    }
+
+    function updateStats() {
+        $('#stCount').textContent = lotState.n || 0;
+        $('#stTotal').textContent = money(lotState.total || 0);
+        $('#stBest').textContent = (lotState.win || 0) + ' 次';
+    }
+
+    function renderChips() {
+        const box = $('#prizeChips');
+        if (!box || box.dataset.ready) return;
+        const groups = [
+            {
+                t: '现金红包 · CASH', list: [
+                    ['¥1', ''], ['¥1.88', ''], ['¥6.88', ''], ['¥10', ''], ['¥18.8', ''], ['¥68.8', ''],
+                    ['¥100', 'mid'], ['¥188', 'mid'], ['¥200', 'high'], ['¥288', 'high'], ['¥666', 'high']
+                ]
+            },
+            {
+                t: '小礼物与小券 · GIFTS', list: [
+                    ['薯片一包', 'item'], ['奶茶一杯', 'item'], ['冰淇淋两个', 'item'], ['便利店随便挑一盒', 'item'],
+                    ['咖啡第二杯半价券', 'item'], ['外卖满30减15券', 'item'],
+                    ['电影票一张', 'item'], ['外卖免单一次', 'item'], ['生日大礼包', 'item'], ['想要的那件，我买', 'item']
+                ]
+            },
+            { t: '其他 · THANKS', list: [['感谢抽奖', 'miss']] }
+        ];
+        box.innerHTML = groups.map(function (g) {
+            return '<div class="chip-group"><span class="chip-title">' + g.t + '</span><div class="chip-line">' +
+                g.list.map(function (r) { return '<span class="pchip ' + r[1] + '">' + r[0] + '</span>'; }).join('') +
+                '</div></div>';
+        }).join('');
+        box.dataset.ready = '1';
+    }
+
+    function ticketInit() {
+        tkReady = true;
+        tkNo_ = (lotState.n || 0) + 1;
+        tkPrize = lotRoll(tkNo_);
+        tkDone = false; tkErasing = false;
+
+        const amt = $('#tkAmt'), sub = $('#tkSub'), label = $('#tkLabel'), tip = $('#tkTip');
+        const tk = $('#ticket');
+        tk.classList.remove('win');
+        amt.classList.remove('miss', 'item');
+        if (tkPrize) {
+            if (tkPrize.k === 'cash') {
+                amt.textContent = money(tkPrize.v);
+            } else {
+                amt.classList.add('item');
+                amt.textContent = tkPrize.name;
+            }
+            label.textContent = 'CONGRATULATIONS';
+            sub.textContent = tkWinText(tkPrize);
+        } else {
+            amt.classList.add('miss');
+            amt.textContent = '感谢抽奖';
+            label.textContent = 'THANK YOU';
+            sub.textContent = '这张先存着，下一张说不定就是你';
+        }
+        $('#tkNo').textContent = 'NO. ' + String(tkNo_).padStart(6, '0');
+        $('#tkPct').textContent = '0%';
+        tip.textContent = '用手指刮开金色涂层';
+        $('#tkBtn').classList.add('disabled');
+        updateStats();
+        renderHistory();
+        renderChips();
+        paintFoil();
+    }
+
+    function foilPos(e) {
+        const c = $('#tkFoil'), r = c.getBoundingClientRect();
+        return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+    function eraseDot(p, size) {
+        const g = $('#tkFoil').getContext('2d');
+        g.globalCompositeOperation = 'destination-out';
+        g.globalAlpha = 1; g.fillStyle = 'rgba(0, 0, 0, 1)';
+        g.beginPath(); g.arc(p.x, p.y, size, 0, Math.PI * 2); g.fill();
+    }
+    function eraseLine(a, b) {
+        const g = $('#tkFoil').getContext('2d');
+        g.globalCompositeOperation = 'destination-out';
+        g.globalAlpha = 1; g.strokeStyle = 'rgba(0, 0, 0, 1)';
+        g.lineWidth = 26; g.lineCap = 'round'; g.lineJoin = 'round';
+        g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
+    }
+    function foilPct() {
+        const c = $('#tkFoil');
+        if (!c.width) return 0;
+        const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+        let clear = 0, total = 0;
+        for (let i = 3; i < d.length; i += 4 * 60) {
+            total++;
+            if (d[i] < 24) clear++;
+        }
+        return total ? clear / total : 0;
+    }
+
+    function finishTicket() {
+        if (tkDone) return;
+        tkDone = true; tkErasing = false;
+        $('#tkFoil').style.opacity = 0;
+        $('#tkBtn').classList.remove('disabled');
+        $('#tkPct').textContent = '100%';
+        $('#ticket').classList.toggle('win', !!tkPrize);
+
+        lotState.n = tkNo_;
+        const cash = tkPrize && tkPrize.k === 'cash' ? tkPrize.v : 0;
+        lotState.total = Math.round(((lotState.total || 0) + cash) * 100) / 100;
+        lotState.best = Math.max(lotState.best || 0, cash);
+        lotState.win = (lotState.win || 0) + (tkPrize ? 1 : 0);
+        const now = new Date();
+        lotState.his = (lotState.his || []).concat([{
+            n: tkNo_, l: prizeLabel(tkPrize), c: cash,
+            t: pad(now.getHours()) + ':' + pad(now.getMinutes())
+        }]).slice(-8);
+        save(LOT_KEY, lotState);
+        updateStats();
+        renderHistory();
+
+        $('#tkTip').textContent = tkPrize ? '这张中了，记得截图找哥哥兑奖' : '这张没中，下一张大概就是你的';
+
+        const r = $('#tkBody').getBoundingClientRect(), pr = $('#phone').getBoundingClientRect();
+        const x = r.left - pr.left + r.width / 2, y = r.top - pr.top + r.height / 2;
+        if (tkPrize) {
+            burst(x, y, 26);
+            burstByHearts(x, y, 8);
+            toast((tkPrize.k === 'item' || tkPrize.v >= 100) ? '中奖了！' + prizeLabel(tkPrize) : '中了一点点 · ' + prizeLabel(tkPrize));
+        } else {
+            burstByHearts(x, y, 6);
+            toast('谢谢参与，但今天你被偏爱着');
+        }
+    }
+
+    function checkPct(force) {
+        if (tkDone || !tkReady) return;
+        const p = foilPct();
+        $('#tkPct').textContent = Math.round(p * 100) + '%';
+        if (force || p >= 0.5) finishTicket();
+    }
+
+    function newTicket() {
+        if (!tkReady) { ticketInit(); return; }
+        if (!tkDone) { toast('先把这张刮完，金色的地方搓一搓'); return; }
+        ticketInit();
+    }
+
+    (function bindFoil() {
+        const c = $('#tkFoil');
+        if (!c) return;
+        c.addEventListener('pointerdown', function (e) {
+            if (tkDone) return;
+            tkErasing = true;
+            tkLast = foilPos(e);
+            try { c.setPointerCapture(e.pointerId); } catch (err) { }
+            eraseDot(tkLast, 15);
+        });
+        c.addEventListener('pointermove', function (e) {
+            if (!tkErasing || tkDone) return;
+            const p = foilPos(e);
+            eraseLine(tkLast, p);
+            tkLast = p;
+            const now = Date.now();
+            if (now - tkCheckT > 220) { tkCheckT = now; checkPct(); }
+        });
+        ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) {
+            c.addEventListener(ev, function () {
+                if (!tkErasing) return;
+                tkErasing = false;
+                checkPct();
+            });
+        });
+        c.addEventListener('click', function (e) {
+            if (tkDone) return;
+            eraseDot(foilPos(e), 15);
+            checkPct();
+        });
+    })();
+
+    // ================= 彩带 / 爱心 =================
+    const canvas = $('#fx');
+    const ctx = canvas.getContext('2d');
+    let parts = [], raf = null, W = 0, H = 0;
+
+    function sizeCanvas() {
+        const p = $('#phone');
+        W = p.clientWidth; H = p.clientHeight;
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        canvas.width = W * dpr; canvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    const COLORS = ['#ff8fc2', '#cfa0ff', '#ffd166', '#ffffff', '#e0a0ff', '#ffb3d9'];
+
+    function pushParticle(x, y, heart) {
+        const a = Math.random() * Math.PI * 2;
+        const sp = 2.2 + Math.random() * 6;
+        parts.push({
+            x: x, y: y,
+            vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 3,
+            g: 0.18 + Math.random() * 0.12,
+            rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.5,
+            w: 4 + Math.random() * 4, h: 5 + Math.random() * 6,
+            c: COLORS[Math.floor(Math.random() * COLORS.length)],
+            heart: heart, life: 0
+        });
+    }
+
+    function burst(x, y, count) {
+        for (let i = 0; i < count; i++) pushParticle(x, y, false);
+        if (!raf) raf = requestAnimationFrame(loop);
+    }
+
+    function burstByHearts(x, y, count) {
+        for (let i = 0; i < count; i++) pushParticle(x, y, true);
+        if (!raf) raf = requestAnimationFrame(loop);
+    }
+
+    function loop() {
+        ctx.clearRect(0, 0, W, H);
+        parts.forEach(function (p) {
+            p.vy += p.g;
+            p.x += p.vx; p.y += p.vy;
+            p.vx *= 0.99;
+            p.rot += p.vr;
+            p.life++;
+        });
+        parts = parts.filter(function (p) { return p.y < H + 40 && p.life < 220; });
+        parts.forEach(function (p) {
+            ctx.globalAlpha = p.life < 25 ? 1 : Math.max(0, 1 - (p.life - 25) / 150);
+            if (p.heart) {
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.fillStyle = p.c;
+                ctx.font = (p.w * 2.2) + 'px serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('♥', 0, 0);
+                ctx.restore();
+            } else {
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rot);
+                ctx.fillStyle = p.c;
+                ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                ctx.restore();
+            }
+        });
+        if (parts.length) raf = requestAnimationFrame(loop);
+        else { ctx.clearRect(0, 0, W, H); raf = null; ctx.globalAlpha = 1; }
+    }
+
+    // ================= 漂浮爱心 =================
+    function initHearts() {
+        const box = $('#hearts');
+        box.innerHTML = '';
+        for (let i = 0; i < 10; i++) {
+            const h = document.createElement('span');
+            h.className = 'heart';
+            h.textContent = '♥';
+            h.style.left = (8 + Math.random() * 84) + '%';
+            h.style.animationDelay = (-Math.random() * 6) + 's';
+            h.style.animationDuration = (4 + Math.random() * 3.5) + 's';
+            h.style.fontSize = (8 + Math.random() * 9) + 'px';
+            h.style.opacity = 0.1 + Math.random() * 0.28;
+            box.appendChild(h);
+        }
+    }
+
+    // ================= 初始化 =================
+    renderWish();
+    renderPhotos();
+    renderTodos();
+    renderWishes();
+    initHearts();
+
+    const letterSaved = load(LETTER_KEY, null);
+    if (letterSaved && letterSaved.text) {
+        letterInput.value = letterSaved.text;
+        $('#letterHint').textContent = '已封存 · ' + letterSaved.time;
+    }
+
+    initSky();
+    sizeCanvas();
+    buildCrowns();
+    initFx();
+    requestAnimationFrame(drawSky);
+    requestAnimationFrame(drawStage);
+    setTimeout(spawnShoot, 3000);
+
+    $('#letterModal').addEventListener('click', function (e) { if (e.target === this) closeLetter(); });
+    $('#giftModal').addEventListener('click', function (e) { if (e.target === this) closeGift(); });
+
+    window.addEventListener('resize', function () {
+        initSky();
+        sizeCanvas();
+        initFx();
+        parts = [];
+        if (raf) { cancelAnimationFrame(raf); raf = null; }
+        ctx.clearRect(0, 0, W, H);
+    });
+</script>
+</body>
+</html>
