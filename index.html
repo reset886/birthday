@@ -1771,9 +1771,9 @@
     // ================= 背景音乐（Gravity Wave） =================
     // 把歌曲文件放到 index.html 同目录，文件名保持 gravity-wave.mp3 即可；
     // 如果暂时没有文件，点小音符会退回内置生日歌，不会报错。
-    const BGM_ON = false;                    // 音频文件就位后改成 true 即生效
-    const BGM_SRC = 'gravity-wave.mp3';
-    const BGM_TITLE = 'Gravity Wave';
+    const BGM_ON = true;                    // 音频文件就位后改成 true 即生效
+    const BGM_SRC = 'bgm.m4a';
+    const BGM_TITLE = 'Happy Birthday';
     let bgmFailed = false, bgmFade = null, resumeBgm = false;
 
     function bgmFadeIn(a) {
